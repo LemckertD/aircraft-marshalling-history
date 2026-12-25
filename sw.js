@@ -1,4 +1,4 @@
-const C='amh-v0935-1';
+const C='amh-v0936';
 const assets=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./app.js','./update-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(assets.map(a=>new Request(a,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
