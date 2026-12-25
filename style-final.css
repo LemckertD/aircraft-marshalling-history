@@ -13,3 +13,5 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 .homegrid .tile.home-today{background:#FFD229;color:#102131;border-color:#FFD229}.homegrid .tile.home-today b{color:#102131}.homegrid .tile.home-other{background:#243c52;color:#dce8f4;border-color:#385064}.homegrid .tile.home-other b{color:#f0f5fa}
 
 #results.cards .compact-spec svg{width:24px;height:24px;flex:0 0 24px;display:block}#results.cards .compact-spec{gap:3px;line-height:1.2;justify-content:center}#results.cards .compact-spec>span{line-height:1.2;font-size:11px}
+
+.medical-badge{display:inline-flex;vertical-align:middle;margin-right:5px;align-items:center}.medical-badge svg{width:18px;height:18px;display:block}
