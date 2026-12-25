@@ -1,0 +1,59 @@
+Versie 0.7.4
+Maak eerst een JSON-back-up van je huidige app. Pak de ZIP uit en open index.html. Importeer je back-up indien nodig. Instellingen > Personalisatie > Eigen startbanner maken. Kies foto en tekst, bekijk het voorbeeld en druk op Banner opslaan. Banner wordt meegenomen in JSON-export. Kaartdata en optionele vliegtuigfoto’s vereisen nog internet of bestaande kaartdata. Voor PWA-installatie is HTTPS nodig.
+
+V0.7.4: exporteer eerst je oude back-up. Importeer deze na openen van de nieuwe versie. Banner en begroeting via Instellingen. Kaart is uitsluitend voor persoonlijke historie, niet voor operationeel gebruik.
+
+V0.7.7: VRS Standing Data, 23-12-2026, https://github.com/vradarserver/standing-data. 11861 unieke registraties met actieve gekoppelde airline; geen particuliere operators of FAA-eigenaars. Controleer de maatschappij. Eigen historie heeft voorrang.
+
+OpenSky Aircraft Database: https://opensky-network.org/data/aircraft ; aangeleverd CSV. 45585 registraties, gecombineerd 55827. Alleen operatorvelden, geen eigenaren. VRS heeft voorrang bij overlap; eigen historie boven beide. Controleer actualiteit.
+
+V0.8.0: periodefilter, grafieken, kalender, PNG recap, favorieten, special liveries en eigen foto. Planespotters vereist internet. Geen nieuwe vliegtuigiconen. Maak eerst een backup.
+
+V0.8.1: foto’s ook in Historie, inclusief na zoeken en filteren. Bij API-fout verschijnt een bronlink. Android-netwerktest nog nodig.
+
+V0.8.2: Planespotters en Wikimedia Commons als terugval, fotobronnen testen in Instellingen. Internet vereist; lokale Android-bestanden kunnen API-verzoeken blokkeren.
+
+
+V0.9.1: Aanpikken toegevoegd als dockingsreden, inclusief filters en statistieken. PWA-iconen toegevoegd. Maak eerst een eigen JSON-export. Publiceer de uitgepakte bestanden op GitHub Pages via HTTPS; open de site in Chrome en kies App installeren. Importeer daarna je eigen backup. De meegeleverde backup is leeg; publiceer nooit je persoonlijke export. Kaart en online foto’s kunnen internet vereisen.
+
+0.9.1: centrale dockingknop met batjes en vernieuwde navigatie.
+
+0.9.2: Fotokeuze per registratie, bron en bekende opnamedatum, vernieuwen, eigen foto, zeven dagen geheugen-cache tijdens gebruik. Bij heropenen opnieuw ophalen. Planespotters levert niet altijd opnamedata; dan blijft bronvolgorde behouden.
+
+0.9.3: uitsluitend Planespotters en eigen foto’s; oude Wikimedia-keuzes worden niet getoond. Fotocredits staan ingeklapt onder Foto-info. Geen foto bij onbereikbare API.
+
+0.9.4: Collectie-icoon vervangen door vliegtuig met historie-pijl, ook op startscherm.
+
+0.9.8: Planespotters als enige automatische fotobron. Eigen foto’s blijven mogelijk. Live API niet getest. GitHub Pages: upload de uitgepakte appbestanden naar een openbare repository, Settings > Pages > Deploy from a branch > main / (root). Open HTTPS in Chrome en installeer. Publiceer nooit je persoonlijke backup.
+
+Versie 0.9.9: Historie en Collectie hebben Kaarten, Lijst en Galerij. Planespotters blijft de enige externe fotobron; live toegang niet getest.
+
+
+0.9.10: tijdelijke Wikimedia Commons terugval voor foto-preview; Planespotters blijft eerste automatische bron. Foto-opties en licentiecredits behouden. Live Android-test vereist.
+
+V0.9.26: gebaseerd op 0.9.10 zonder AI-modellen. Compacte IATA/AMS-categorie/spanwijdte in Historie en Collectie; ontbrekende waarden worden weggelaten. Fotocredits verkort, licentie en link behouden.
+
+Nieuw: Beheer > Personalisatie: startdatum, jubileum en EHAM-weer. Open-Meteo modelgegevens, internet vereist; offline laatst bekende gegevens. Niet voor operationeel gebruik.
+
+0.9.26: moderne OSM kleuren en laagvolgorde. Bestaande OSM geometrie blijft behouden; vernieuw de kaart online indien nodig. Live Traffic is uitsluitend een externe link, geen geïntegreerde feed.
+
+ v0.9.26: B-pier whitelist, kleinere kaartstippen en botsingsvrije labels. Historie blijft behouden.
+
+ v0.9.26: D-pier beperkt tot 36 opgegeven VOPs; B20 visueel uitgelijnd tussen B16 en B24 indien beide OSM-posities beschikbaar zijn. Historie ongewijzigd.
+
+ v0.9.26: vernieuw OSM-kaart online voor jet_bridge en taxilane. Detailvormen verschijnen bij inzoomen. Kaartassen en standcontouren zijn geen geverifieerde verfmarkeringen. Geen volledige luchtfotolaag of handmatig getraceerde markeringen.
+
+Nieuw: 19 opgegeven B/C-bruggen, horizontale labels, aansluiting op OSM-terminalgevel, C4 verwijderd uit kaart en selectie. Historie behouden. Ontbrekende terminalgeometrie: gewone stip.
+
+V0.9.28: Ground Radar, zonder bruggen of geavanceerde VOP-markeringen. OSM-kaart en bestaande filters behouden. Maak eerst een eigen JSON-back-up.
+
+Quick Docking: bijzonderheid en optionele opmerking; oude vluchtvelden blijven in bestaande records.
+
+V0.9.29: 98 LVNL APDC INS-posities (AIRAC 01/2027, 21 januari 2027). Overige posities en taxibanen OSM. Geen handmatige B20/D-uitlijning. Niet voor navigatie.
+
+
+v0.9.33: LVNL APDC en ADC offline referentiekaarten; uitgebreide INS-tabel. Radar-taxibaangeometrie nog niet gecorrigeerd.
+
+0.9.33: Papa/Romeo lokale APDC-overtrek, benaderend; zes runways uit ADC-drempels, uiteinden indicatief. Niet voor navigatie. Oude kaartmenu en live link verwijderd.
+
+V0.9.34: compacte historie; datumfilter op kalenderdatum, geen dienstfilter of lijstweergave. Dienstgegevens blijven behouden.

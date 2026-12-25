@@ -1,0 +1,7 @@
+Mictronics Aircraft Database, 20.12.2026. Open Data Commons Attribution License 1.0 https://opendatacommons.org/licenses/by/1-0/
+https://github.com/Mictronics/aircraft-database
+Afgeleid: registratie, typecode, model; conflicterende typecodes uitgesloten. Geen maatschappijgegevens.
+
+V0.7.6: VRS Standing Data, 23-12-2026, https://github.com/vradarserver/standing-data. 11861 unieke registraties met actieve gekoppelde airline; geen particuliere operators of FAA-eigenaars. Controleer de maatschappij. Eigen historie heeft voorrang.
+
+OpenSky Aircraft Database: https://opensky-network.org/data/aircraft ; aangeleverd CSV. 45585 registraties, gecombineerd 55827. Alleen operatorvelden, geen eigenaren. VRS heeft voorrang bij overlap; eigen historie boven beide. Controleer actualiteit.
