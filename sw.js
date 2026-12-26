@@ -1,5 +1,5 @@
-const C='amh-v0973';
-const assets=['./index.html','./manifest.webmanifest','./docking-icon.svg','./patch-icon-192.png','./patch-icon-512.png','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./app.js','./update-ui.js'];
+const C='amh-v0974';
+const assets=['./index.html','./manifest.webmanifest','./docking-icon.svg','./patch-icon-192.png','./patch-icon-512.png','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./adsbdb.js','./app.js','./update-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(assets.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('amh-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
