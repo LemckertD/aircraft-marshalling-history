@@ -16,4 +16,4 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 
 .medical-badge{display:inline-flex;vertical-align:middle;margin-right:5px;align-items:center}.medical-badge svg{width:18px;height:18px;display:block}
 
-.holidayline{color:#ffd229;font-size:12px;line-height:1.4;margin-top:5px;font-weight:600;overflow-wrap:anywhere}
+.holidayline{color:#8ce5c5;font-size:12px;line-height:1.4;margin-top:5px;font-weight:600;overflow-wrap:anywhere}
