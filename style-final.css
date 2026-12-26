@@ -18,3 +18,5 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 
 .homewelcome{flex-wrap:wrap;row-gap:5px}
 .holidayline{flex:0 0 100%;text-align:center;color:#8ce5c5;font-size:12px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+
+.vdgs-field{padding:10px 12px;border:1px solid #304658;border-radius:10px;margin:9px 0;background:#122536}.vdgs-field[hidden]{display:none!important}.vdgs-field label{margin:0}.vdgs-field small{display:block;margin-top:6px;line-height:1.4}.vdgs-history{display:block;margin-top:3px}
