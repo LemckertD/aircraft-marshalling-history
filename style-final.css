@@ -22,3 +22,5 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 .vdgs-field{padding:10px 12px;border:1px solid #304658;border-radius:10px;margin:9px 0;background:#122536}.vdgs-field[hidden]{display:none!important}.vdgs-field label{margin:0}.vdgs-field small{display:block;margin-top:6px;line-height:1.4}.vdgs-history{display:block;margin-top:3px}
 
 #dockingEventField[hidden]{display:none!important}.vdgs-field .vdgs-issue-label{color:#ff737f}.vdgs-field .vdgs-issue-label small{color:#9cb2c5}
+
+.vdgs-reason{color:#ff737f}
