@@ -54,5 +54,5 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 }else{status='Open de online app voor updates.';paint()}
 })();
 function showDockingNote(){const w=document.getElementById('noteWrap'), t=document.getElementById('noteToggle');if(w&&t){w.hidden=false;t.hidden=true;}}
-document.addEventListener('change',e=>{if(e.target.form?.id==='parking'&&((e.target.name==='event'&&e.target.value!=='Geen')||(e.target.name==='reason'&&e.target.value==='Other')))showDockingNote();});
+document.addEventListener('change',e=>{if(e.target.form?.id==='parking'&&e.target.name==='reason'&&e.target.value==='Other')showDockingNote();});
 document.addEventListener('click',e=>{if(e.target.closest('#addDockingNote')){showDockingNote();document.querySelector('#parking [name=notes]')?.focus();}});
