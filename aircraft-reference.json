@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 4,
+  "version": 5,
   "updatedAt": "2026-12-28",
   "types": [
     [
@@ -794,6 +794,293 @@
         "7M8"
       ],
       "to": "7M8"
+    },
+    "TCJFC": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFD": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFE": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFF": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFH": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFJ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFK": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFL": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFO": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFP": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFR": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFT": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFU": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFY": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJFZ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGC": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGR": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGS": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGT": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGU": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGV": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJGY": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJHA": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJHB": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJHC": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJHD": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJHE": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJHF": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJKU": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJKV": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZJ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZK": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZL": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZN": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZO": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZR": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZS": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZT": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZU": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZV": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "TCJZZ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
     }
   },
   "registrations": {
@@ -1328,6 +1615,614 @@
       "type": "7M8",
       "airline": "Ryanair",
       "model": "737 MAX 8-200"
+    },
+    "TCEIA": {
+      "type": "320",
+      "airline": "AJet"
+    },
+    "TCJTS": {
+      "type": "320",
+      "airline": "AJet"
+    },
+    "TCJTT": {
+      "type": "320",
+      "airline": "AJet"
+    },
+    "TCJTU": {
+      "type": "320",
+      "airline": "AJet"
+    },
+    "TCVFV": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAE": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAF": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAG": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAH": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAI": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAJ": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCLAK": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHA": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHB": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHC": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHD": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHE": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHF": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHG": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHH": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHI": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHJ": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHK": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHL": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHM": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHN": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHO": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHP": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHR": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHS": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHT": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHU": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHV": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHY": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCOHZ": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFB": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFC": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFD": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFE": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFF": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFG": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFH": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFI": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFJ": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFK": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFL": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFM": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFN": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFO": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFP": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFR": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFS": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFT": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFU": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFZ": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVKA": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFA": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCVFY": {
+      "type": "7M8",
+      "airline": "AJet"
+    },
+    "TCJFC": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFD": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFE": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFF": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFH": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFJ": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFK": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFL": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFO": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFP": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFR": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFT": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFU": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFY": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJFZ": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGC": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGR": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGS": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGT": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGU": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGV": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJGY": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJHA": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJHB": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJHC": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJHD": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJHE": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJHF": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJKU": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJKV": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZJ": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZK": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZL": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZN": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZO": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZR": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZS": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZT": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZU": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZV": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCJZZ": {
+      "type": "73H",
+      "airline": "AJet"
+    },
+    "TCLBA": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBB": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBE": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBF": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBG": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBH": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBJ": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBK": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBO": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBR": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBT": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLBZ": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLEA": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUK": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUL": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUN": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUO": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUV": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUY": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLUZ": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDA": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDB": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDC": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDG": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDI": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDJ": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDL": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDM": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDN": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDP": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDR": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDT": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDU": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDV": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDY": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCNDZ": {
+      "type": "32N",
+      "airline": "AJet"
+    },
+    "TCLTS": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLTT": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLTU": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLTV": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLTY": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLTZ": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUA": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUB": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUC": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUE": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUI": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUJ": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUM": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCLUR": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCNDE": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCNDF": {
+      "type": "32Q",
+      "airline": "AJet"
+    },
+    "TCNDO": {
+      "type": "32Q",
+      "airline": "AJet"
     }
   }
 }
