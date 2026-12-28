@@ -79,7 +79,7 @@ function extraFilters(){const opts=(k,label,values)=>'<label>'+label+'<select da
 function unknownTypesView(){const groups=new Map();for(const p of db.parkings){if(recognize(recordType(p)))continue;const label=String(recordType(p)||'Niet ingevuld');const k=normType(label);if(!groups.has(k))groups.set(k,{label,n:0,regs:new Set()});const g=groups.get(k);g.n++;g.regs.add(p.registration)}return '<section><h2>Onbekende vliegtuigtypes</h2><p class="muted">Types zonder gekoppelde technische specificaties in je eigen historie.</p>'+(groups.size?[...groups.values()].sort((a,b)=>b.n-a.n).map(g=>'<p><b>'+esc(g.label)+'</b> · '+g.n+' docking(s)<br><small>'+esc([...g.regs].join(', '))+'</small></p>').join(''):'<p>✓ Alle geregistreerde types zijn herkend.</p>')+'</section>'}
 
 const appThemes={
- indigo:{label:'Paars/Geel',colors:['#10152b','#242c50','#1c2141','#8591f1','#ffd229'],status:'#10152b'},
+ indigo:{label:'Midnight Navy',colors:['#0a1528','#14243c','#101f35','#779bcf','#ffd229'],status:'#0a1528'},
  classic:{label:'Schiphol',colors:['#202e30','#2e3f42','#394d50','#2670c7','#d7cd9b'],status:'#202e30'},
  royal:{label:'Antraciet/Geel',colors:['#222222','#353535','#292929','#eeeeee','#ffda44'],status:'#222222'}
 };
