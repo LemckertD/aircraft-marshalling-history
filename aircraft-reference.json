@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-12-28",
   "types": [
     [
@@ -113,7 +113,7 @@
       "39.47",
       "35.92",
       "4",
-      "B38M"
+      "B38M,737 MAX 8-200,737-8200 MAX,B737-8200,737-8-200,737-8 MAX,737-8"
     ],
     [
       "7M9",
@@ -207,9 +207,9 @@
       "295",
       "Embraer E195-E2",
       "41.5",
-      "35.1",
+      "35.12",
       "4",
-      "E295,E195 E2,ERJ190-400"
+      "E295,E195 E2,ERJ190-400,EMB-190-400,EMB-190-400STD,ERJ-190-400STD,E195E2"
     ],
     [
       "E95",
@@ -225,7 +225,7 @@
       "36.25",
       "28.72",
       "3",
-      "E190,ERJ190,Embraer 190,190"
+      "E190,ERJ190,Embraer 190,190,EMB-190-100LR,EMB-190-100STD,ERJ-190-100LR,ERJ-190-100STD,E190LR,E190STD"
     ],
     [
       "E70",
@@ -241,15 +241,15 @@
       "31.68",
       "26",
       "3",
-      "E175"
+      "E175,ERJ175,E175STD,E175LR,E75S,EMB-170-200STD,EMB-170-200LR,ERJ-170-200STD,ERJ-170-200LR"
     ],
     [
-      "E17",
+      "E7W",
       "Embraer E175 Winglets",
       "31.68",
-      "28.7",
+      "28.65",
       "3",
-      ""
+      "E17,E75L,E175WL,EMB175 Enhanced Winglets,Embraer E175 Enhanced Winglets"
     ],
     [
       "313",
@@ -659,6 +659,141 @@
         "76W"
       ],
       "to": "76W"
+    },
+    "PHEXG": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXH": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXI": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXJ": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXK": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXL": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXM": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXN": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXO": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXP": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXR": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXS": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXT": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXU": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXW": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXX": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "PHEXZ": {
+      "from": [
+        "E75",
+        "E7W"
+      ],
+      "to": "E7W"
+    },
+    "9HVUC": {
+      "from": [
+        "738",
+        "73H",
+        "7M8"
+      ],
+      "to": "7M8"
+    },
+    "EIHAX": {
+      "from": [
+        "738",
+        "73H",
+        "7M8"
+      ],
+      "to": "7M8"
     }
   },
   "registrations": {
@@ -947,6 +1082,252 @@
       "airline": "ITA Airways",
       "airlineSince": "2021-10-15",
       "formerAirline": "Alitalia"
+    },
+    "PHNXA": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXB": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXC": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXD": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXE": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXF": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXG": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXH": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXI": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXJ": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXK": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXL": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXM": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXN": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXO": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXP": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXR": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXS": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXT": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXU": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXV": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXW": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXX": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXY": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHNXZ": {
+      "type": "295",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZE": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZF": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZG": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZH": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZL": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZM": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZN": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZO": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZP": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZR": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZS": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEZX": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXE": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXF": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXV": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXY": {
+      "type": "E90",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXG": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXH": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXI": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXJ": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXK": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXL": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXM": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXN": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXO": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXP": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXR": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXS": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXT": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXU": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXW": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXX": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHEXZ": {
+      "type": "E7W",
+      "airline": "KLM Cityhopper"
+    },
+    "PHBXS": {
+      "type": "73J",
+      "airline": "KLM"
+    },
+    "9HVUC": {
+      "type": "7M8",
+      "airline": "Malta Air",
+      "model": "737 MAX 8-200"
+    },
+    "EIHAX": {
+      "type": "7M8",
+      "airline": "Ryanair",
+      "model": "737 MAX 8-200"
     }
   }
 }
