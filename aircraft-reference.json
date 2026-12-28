@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-28",
   "types": [
     [
@@ -659,6 +659,288 @@
         "76W"
       ],
       "to": "76W"
+    }
+  },
+  "registrations": {
+    "N401DZ": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N402DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N403DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N404DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N405DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N406DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N407DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N408DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N409DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N410DZ": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N411DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N412DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N413DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N414DZ": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N415DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N416DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N417DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N418DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N419DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N420DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N421DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N422DZ": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N423DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N424DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N425DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N426DZ": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N427DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N428DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N429DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N430DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N431DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N432DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N433DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N434DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N435DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N436DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N437DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N438DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N439DX": {
+      "type": "339",
+      "airline": "Delta Air Lines"
+    },
+    "N801NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N802NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N803NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N804NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N805NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N806NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N807NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N808NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N809NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N810NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N811NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N812NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N813NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N814NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N815NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N816NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N817NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N818NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N819NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N820NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N821NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N822NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N823NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N824NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N825NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N826NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N827NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N828NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N829NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N830NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
+    },
+    "N831NW": {
+      "type": "333",
+      "airline": "Delta Air Lines"
     }
   }
 }
