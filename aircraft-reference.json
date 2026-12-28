@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-28",
   "types": [
     [
@@ -941,6 +941,12 @@
     "N831NW": {
       "type": "333",
       "airline": "Delta Air Lines"
+    },
+    "EIEIB": {
+      "type": "320",
+      "airline": "ITA Airways",
+      "airlineSince": "2021-10-15",
+      "formerAirline": "Alitalia"
     }
   }
 }
