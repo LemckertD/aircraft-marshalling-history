@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {decideMutation,firstSyncPlan} from './sync-model.mjs';
+const m=(action='put',baseRevision=0,mutationId='mock-op')=>({action,baseRevision,mutationId});
+const r=(revision=1,deleted_at=null,mutation_id='other-op')=>({revision,deleted_at,mutation_id});
+test('new offline record can be uploaded',()=>assert.equal(decideMutation(m(),null),'send'));
+test('missing known record is not re-created',()=>assert.equal(decideMutation(m('put',2),null),'conflict'));
+test('retry of accepted mutation is acknowledged',()=>assert.equal(decideMutation(m(),r(1,null,'mock-op')),'acknowledge'));
+test('concurrent edit is surfaced',()=>assert.equal(decideMutation(m('put',1),r(2)),'conflict'));
+test('matching version is sent',()=>assert.equal(decideMutation(m('put',2),r(2)),'send'));
+test('stale edit cannot resurrect a deletion',()=>assert.equal(decideMutation(m('put',2),r(2,'mock-date')),'conflict'));
+test('explicit restore is sent against matching tombstone',()=>assert.equal(decideMutation(m('restore',2),r(2,'mock-date')),'send'));
+test('delete must be explicit and versioned',()=>{assert.equal(decideMutation(m('delete',1),r(1)),'send');assert.equal(decideMutation(m('delete',1),r(2)),'conflict')});
+test('first sync retains both sources and reviews shared IDs',()=>{const p=firstSyncPlan([{id:'L'},{id:'both'}],[{id:'R'},{id:'both',deleted_at:'mock-date'}]);assert.deepEqual(p.localOnly,[{id:'L'}]);assert.deepEqual(p.remoteOnly,[{id:'R'}]);assert.equal(p.review.length,1);assert.equal(p.review[0].remote.deleted_at,'mock-date')});
+test('duplicate local ID fails closed',()=>assert.throws(()=>firstSyncPlan([{id:'same'},{id:'same'}],[])));
+test('invalid input fails closed',()=>assert.throws(()=>decideMutation(m('unknown'),null)));
