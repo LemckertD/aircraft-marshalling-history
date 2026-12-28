@@ -1,4 +1,4 @@
-const C='amh-v0993-midnight-navy';
+const C='amh-v0993-midnight-navy-cards';
 const assets=['./index.html','./manifest.webmanifest','./docking-icon.svg','./marshalling-vest-192.png','./marshalling-vest-512.png','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./adsbdb.js','./vdgs-sync.js','./app.js','./update-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(assets.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
