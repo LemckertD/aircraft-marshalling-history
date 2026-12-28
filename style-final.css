@@ -80,3 +80,34 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 .history-afstopper-text,.recap-special .afstopper{color:#45cbd1}
 
 #collectionResults .aircard[hidden]{display:none!important}
+
+/* History: compact search, sort and lazy list view. */
+.history-active-filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.history-active-filters:empty{display:none}
+.history-filter-chip{font-size:12px;padding:7px 10px;min-height:32px;max-width:100%;overflow-wrap:anywhere;border-color:var(--amh-brand-accent,#ffd229);color:var(--amh-brand-accent,#ffd229);background:var(--amh-142638,#142638)}
+.history-result-count{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
+.history-result-count button{font-size:12px;padding:7px 10px;flex-shrink:0}
+.history-group-option{display:flex;align-items:center;gap:8px;align-self:end;min-height:42px}
+.history-group-option input{width:auto;margin:0}
+#results.list,#results.history-grouped{display:flex;flex-direction:column;gap:8px}
+.history-list-item,.history-day{border:1px solid var(--amh-385064,#385064);border-radius:11px;background:var(--amh-102131,#102131);overflow:hidden;margin:0}
+.history-list-item>summary,.history-day>summary{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none}
+.history-list-item>summary::-webkit-details-marker,.history-day>summary::-webkit-details-marker{display:none}
+.history-list-item>summary:after,.history-day>summary:after{content:'›';font-size:19px;color:var(--amh-brand-accent,#ffd229);flex-shrink:0}
+.history-list-item[open]>summary:after,.history-day[open]>summary:after{transform:rotate(90deg)}
+.history-list-main{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+.history-list-main>strong{font-size:16px;display:block}
+.history-list-main>small{font-size:12px;letter-spacing:normal;color:var(--amh-a8bdce,#a8bdce)}
+.history-list-item .flight-gate{flex-shrink:0;max-width:45%;overflow-wrap:anywhere}
+.history-list-details{border-top:1px solid var(--amh-385064,#385064);padding:12px}
+.history-list-details .photo{float:none;max-width:none;width:100%;margin:0 0 8px;min-height:0}
+.history-list-details .airphoto{width:100%;max-height:230px;object-fit:contain}
+.history-list-details .air-specs{display:flex;flex-wrap:wrap;gap:12px}
+.history-list-details .compact-spec{display:inline-flex;align-items:center;gap:5px}
+.history-list-details .compact-spec svg{width:18px;height:18px}
+.history-day>summary{justify-content:space-between}
+.history-day>summary span{margin-left:auto;font-size:12px;color:var(--amh-a8bdce,#a8bdce)}
+.history-day-items{padding:0 8px 8px;min-width:0}
+.history-day-items.list{display:flex;flex-direction:column;gap:7px}
+#results.history-grouped.cards .history-day-items.cards{display:flex;flex-direction:column;gap:8px}
+@media(max-width:500px){.historical-docking-context{flex-direction:column;align-items:stretch}.historical-docking-context>div:first-child{width:100%}.historical-docking-actions{width:100%}.historical-docking-actions button{white-space:normal;flex:1 1 125px}.history-list-main>strong{font-size:15px}.history-list-item>summary{gap:7px;padding:10px}}
