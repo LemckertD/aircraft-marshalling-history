@@ -61,3 +61,8 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 :root[data-theme] #results.cards .compact-history{background:var(--amh-102131,#102131)}
 :root[data-theme] #results.cards .compact-head{background:var(--amh-102131,#102131)}
 :root[data-theme] #results.cards .compact-history .airphoto{background:var(--amh-102131,#102131)}
+
+/* Match collection card surfaces to their labels in every color theme. */
+:root[data-theme] .profile.air-layout.gallery > .aircard[data-search]{background:var(--amh-102131,#102131)}
+:root[data-theme] .profile.air-layout.gallery > .aircard[data-search] > .collection-head{background:var(--amh-102131,#102131)}
+:root[data-theme] .profile.air-layout.gallery > .aircard[data-search] > .photo{background:var(--amh-102131,#102131)}
