@@ -4,6 +4,7 @@ const vdgsSync = (() => {
   const editUrl='https://github.com/LemckertD/aircraft-marshalling-history/edit/main/vdgs-systems.json';
   const key='amh-vdgs-central-v1';
   const codes=new Set(['t23','t24','hw','agnis','none','unknown']);
+  const parkingCodes=new Set(['selfparking','marshaller']);
   let current=null, pending=null, checkedAt=0, message='Nog niet gecontroleerd';
   function validate(x){
     if(!x||x.schemaVersion!==1||!Number.isSafeInteger(x.version)||x.version<1||
@@ -11,7 +12,11 @@ const vdgsSync = (() => {
       !x.systems||typeof x.systems!=='object'||Array.isArray(x.systems))throw Error('Ongeldige database');
     const entries=Object.entries(x.systems);
     if(!entries.length||entries.length>5000||entries.some(([g,v])=>!(/^[A-Z]{1,3}\d{1,3}[A-Z]?$/.test(g))||!codes.has(v)))throw Error('Ongeldige koppelingen');
-    return {schemaVersion:1,version:x.version,updatedAt:x.updatedAt,systems:Object.fromEntries(entries.sort(([a],[b])=>a.localeCompare(b)))};
+    // The optional parkingModes extension keeps the existing assessor schema compatible.
+    if(x.parkingModes!==undefined&&(!x.parkingModes||typeof x.parkingModes!=='object'||Array.isArray(x.parkingModes)))throw Error('Ongeldige parkeerwijzen');
+    const modes=Object.entries(x.parkingModes||{});
+    if(modes.length>entries.length||modes.some(([g,v])=>!Object.hasOwn(x.systems,g)||x.systems[g]!=='none'||!parkingCodes.has(v)))throw Error('Ongeldige parkeerwijzen');
+    return {schemaVersion:1,version:x.version,updatedAt:x.updatedAt,systems:Object.fromEntries(entries.sort(([a],[b])=>a.localeCompare(b))),parkingModes:Object.fromEntries(modes.sort(([a],[b])=>a.localeCompare(b)))};
   }
   try{const cached=localStorage.getItem(key);if(cached){current=validate(JSON.parse(cached));message='Laatst opgeslagen database';}}catch{}
   const notify=()=>document.dispatchEvent(new Event('vdgs-sync'));
