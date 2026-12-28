@@ -66,3 +66,13 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 :root[data-theme] .profile.air-layout.gallery > .aircard[data-search]{background:var(--amh-102131,#102131)}
 :root[data-theme] .profile.air-layout.gallery > .aircard[data-search] > .collection-head{background:var(--amh-102131,#102131)}
 :root[data-theme] .profile.air-layout.gallery > .aircard[data-search] > .photo{background:var(--amh-102131,#102131)}
+
+/* Persistent historical docking context; clearly separate from live entry. */
+.historical-docking-context{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin:12px 0;border:1px solid var(--amh-brand-accent,#ffd229);border-radius:11px;background:var(--amh-102131,#102131)}
+.historical-docking-context>div:first-child{min-width:0;flex:1}
+.historical-docking-context strong{display:block;color:var(--amh-brand-accent,#ffd229);font-size:14px}
+.historical-docking-context span{display:block;font-size:12px;margin-top:3px;color:var(--amh-a8bdce,#a8bdce)}
+.historical-docking-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.historical-docking-actions button{font-size:12px;padding:8px 10px;white-space:nowrap;min-width:0}
+#parking input[name="date"][readonly]{opacity:.85}
+@media(max-width:420px){.historical-docking-context{align-items:flex-start}.historical-docking-actions{flex:1 1 auto}.historical-docking-actions button{flex:1}}
