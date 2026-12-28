@@ -92,7 +92,7 @@ const onlineAircraft = (() => {
       filled.push('Maatschappij: geregistreerde eigenaar (controleer)');
     }
     if(eligible('type') && (data.icao || data.model)) {
-      const t=recognize(data.icao)||recognize(data.model);
+      const base=recognize(data.icao)||recognize(data.model);const t=recognize(registrationVariant(s.reg,base?.[0]||data.model||data.icao));
       f.elements.type.value=t?shortLabel(t):displayType(data.model||data.icao);
       const info=f.querySelector('#typeinfo'); if(info) info.textContent=specs(f.elements.type.value);
       filled.push('Type');
