@@ -78,3 +78,5 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 @media(max-width:420px){.historical-docking-context{align-items:flex-start}.historical-docking-actions{flex:1 1 auto}.historical-docking-actions button{flex:1}}
 
 .history-afstopper-text,.recap-special .afstopper{color:#45cbd1}
+
+#collectionResults .aircard[hidden]{display:none!important}
