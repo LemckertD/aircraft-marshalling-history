@@ -76,3 +76,5 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 .historical-docking-actions button{font-size:12px;padding:8px 10px;white-space:nowrap;min-width:0}
 #parking input[name="date"][readonly]{opacity:.85}
 @media(max-width:420px){.historical-docking-context{align-items:flex-start}.historical-docking-actions{flex:1 1 auto}.historical-docking-actions button{flex:1}}
+
+.history-afstopper-text,.recap-special .afstopper{color:#45cbd1}
