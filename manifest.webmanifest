@@ -9,13 +9,13 @@
   "scope": "./",
   "icons": [
     {
-      "src": "marshalling-paddles-192.png",
+      "src": "marshalling-vest-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "marshalling-paddles-512.png",
+      "src": "marshalling-vest-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
