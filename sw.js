@@ -1,4 +1,4 @@
-const C='amh-v09106-ita-eieib';
+const C='amh-v09107-registration-format';
 const assets=['./index.html','./manifest.webmanifest','./docking-icon.svg','./vest-exact-symbol-192.png','./vest-exact-symbol-512.png','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./adsbdb.js','./vdgs-sync.js','./aircraft-reference.js','./app.js','./update-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(assets.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
