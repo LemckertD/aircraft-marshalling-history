@@ -16,7 +16,7 @@ function dashData(activities){
   const modes={manual:[],takeover:[],stop:[],none:[],unknown:[]};
   for(const p of activities)modes[marshallingMode(p)].push(p);
   const ps=activities.filter(isDocking),aanpikkers=activities.filter(isAanpikker),followMe=activities.filter(isFollowMe),monitor=activities.filter(p=>reasonOf(p)==='VDGS Monitoring'),nonManualFaults=modes.none.filter(vdgsFailure),other=modes.none.filter(p=>!isFollowMe(p)&&!isAanpikker(p)&&reasonOf(p)!=='VDGS Monitoring'&&!vdgsFailure(p));
-  return {activities,modes,ps,aanpikkers,followMe,monitor,nonManualFaults,other,n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(ps,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:activities.filter(vdgsFailure),medical:activities.filter(isMedical),technical:activities.filter(isTechnical),afstop:ps.filter(p=>marshallingMode(p)==='stop'||isAfstopper(p)),diversion:activities.filter(isDiversion)};
+  return {activities,modes,ps,aanpikkers,followMe,monitor,nonManualFaults,other,unknownActivity:activities.filter(p=>reasonOf(p)==='Not specified'),n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(activities,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:activities.filter(vdgsFailure),medical:activities.filter(isMedical),technical:activities.filter(isTechnical),afstop:ps.filter(p=>marshallingMode(p)==='stop'||isAfstopper(p)),diversion:activities.filter(isDiversion)};
 }
 function dashMatch(rows,label){const id=String(++dashboardMatchId);dashboardMatches.set(id,{rows,label});return id;}
 function dashRank(ps,entries,fn,{limit=3,photo=false}={}){
@@ -57,8 +57,8 @@ function dashTrend(d){
 }
 function dashReasons(d){
   const colors=['#d7c873','#6db0ea','#68c9ab','#ac9be8','#ff9273','#51cbd1','#a5b2bf','#7c8798'];let pos=0;
-  const stops=d.reasons.map(([,n],i)=>{const a=pos;pos+=100*n/Math.max(1,d.n);return colors[i%colors.length]+' '+a+'% '+pos+'%';});
-  return `<div class="dash-reasons"><div class="dash-ring" style="--ring:${stops.length?'conic-gradient('+stops.join(',')+')':'var(--dash-line)'}"><div><b>${dashNumber(d.n)}</b><small>Gemarshald</small></div></div><div class="dash-reasonlegend">${d.reasons.map(([k,n],i)=>`<button data-dash-match="${dashMatch(d.ps.filter(p=>reasonLabel(reasonOf(p))===k),k)}"><i style="background:${colors[i%colors.length]}"></i><span>${esc(k)}</span><b>${n}</b></button>`).join('')||'<p class="muted">Geen gegevens.</p>'}</div></div>`;
+  const stops=d.reasons.map(([,n],i)=>{const a=pos;pos+=100*n/Math.max(1,d.activities.length);return colors[i%colors.length]+' '+a+'% '+pos+'%';});
+  return `<div class="dash-reasons"><div class="dash-ring" style="--ring:${stops.length?'conic-gradient('+stops.join(',')+')':'var(--dash-line)'}"><div><b>${dashNumber(d.activities.length)}</b><small>Registraties</small></div></div><div class="dash-reasonlegend">${d.reasons.map(([k,n],i)=>`<button data-dash-match="${dashMatch(d.activities.filter(p=>reasonLabel(reasonOf(p))===k),k)}"><i style="background:${colors[i%colors.length]}"></i><span>${esc(k)}</span><b>${n}</b></button>`).join('')||'<p class="muted">Geen gegevens.</p>'}</div></div>`;
 }
 function dashAchievements(){
   const all=dashData(dashboardAll());
@@ -198,7 +198,7 @@ function dashModeBreakdown(d){
 function dashActivities(d){
  const rows=[['Follow-Me / voorrijden',d.followMe],['Aanpikkers',d.aanpikkers],['VDGS monitoren',d.monitor],['VDGS-storing zonder handmatig marshallen',d.nonManualFaults],['Overige niet-handmatige werkzaamheden',d.other]];
  const line=(label,list)=>'<button type="button" class="dash-activity-row" data-dash-match="'+dashMatch(list,label)+'"><span>'+esc(label)+'</span><b>'+dashNumber(list.length)+'</b><span aria-hidden="true">›</span></button>';
- return '<div class="dash-activity-total"><span>Totaal logboekregistraties</span><b>'+dashNumber(d.activities.length)+'</b></div>'+line('Niet handmatig gemarshald',d.modes.none)+(d.modes.unknown.length?'<div class="dash-unknown"><b>Historie controleren</b>'+line('Handmatige status nog onbekend',d.modes.unknown)+'<small>Niet meegeteld als handmatig gemarshald. Open een registratie om dit aan te geven.</small></div>':line('Handmatige status nog onbekend',d.modes.unknown))+'<h3>Werkzaamheden</h3>'+rows.map(([label,list])=>line(label,list)).join('')+'<small class="muted">Een combinatie, zoals voorrijden én marshallen, kan in meerdere werkzaamheden voorkomen. Het toestel telt maar één keer mee als handmatig gemarshald.</small>';
+ return '<div class="dash-activity-total"><span>Totaal logboekregistraties</span><b>'+dashNumber(d.activities.length)+'</b></div>'+line('Niet handmatig gemarshald',d.modes.none)+(d.modes.unknown.length?'<div class="dash-unknown"><b>Historie controleren</b>'+line('Handmatige status nog onbekend',d.modes.unknown)+'<small>Niet meegeteld als handmatig gemarshald. Open een registratie om dit aan te geven.</small></div>':line('Handmatige status nog onbekend',d.modes.unknown))+(d.unknownActivity.length?line('Werkzaamheid nog onbekend',d.unknownActivity):'')+'<h3>Aanvullende werkzaamheden</h3>'+rows.map(([label,list])=>line(label,list)).join('')+(d.followMe.length?'<h3>Redenen Follow-Me</h3>'+[...followMeReasonOptions.filter(([k])=>k),['','Niet opgegeven']].map(([key,label])=>[label,d.followMe.filter(p=>key?p.followMeReason===key:!followMeReasonLabel(p.followMeReason))]).filter(([,list])=>list.length).map(([label,list])=>line(label,list)).join(''):'')+'<small class="muted">Een combinatie, zoals voorrijden én marshallen, kan in meerdere werkzaamheden voorkomen. Het toestel telt maar één keer mee als handmatig gemarshald.</small>';
 }
 function dashStats(d){
   const metrics=[[d.regs.length,'Registraties','aircraft'],[d.types.length,'Vliegtuigtypes','types'],[d.air.length,'Maatschappijen','airline'],[d.gates.length,'VOP’s','gate'],[dashDuties(d.activities),'Diensten','record'],[d.fail.length,'VDGS-storingen','warning']];
@@ -212,7 +212,7 @@ function dashStats(d){
   ${dashSection('Schiphol heatmap',dashMap(d))}
   ${dashSection('Persoonlijke records',dashRecords(d))}
   ${dashSection('Vliegtuigstatistieken',dashFleet(d))}
-  ${dashSection('Dockingsredenen · '+d.n,dashReasons(d))}
+  ${dashSection('Werkzaamheden · '+d.activities.length,dashReasons(d))}
   ${dashSection('Bijzondere registraties',dashSpecials(d))}
   ${vdgsStats(d.activities)}
   ${dashSection('Kalender',dashCalendar(d))}
@@ -229,7 +229,7 @@ function dashboardView(){
 }
 function dashOpenMatch(id){
   const m=dashboardMatches.get(id),dialog=document.getElementById('dashMatchDialog');if(!m||!dialog)return;
-  dialog.innerHTML=`<div class="dash-dialog-head"><div><small>${esc(activityCountLabel(m.rows))}</small><h2>${esc(m.label)}</h2></div><button type="button" data-dash-close aria-label="Sluiten">×</button></div><div class="dash-dialog-list">${m.rows.map(p=>`<div class="dash-dialog-row"><div><b>${esc(p.registration||'—')}</b><small>${esc([p.airline,dashType(p)].filter(Boolean).join(' · '))}</small><small>${esc(historyDateLabel(p.date))} ${esc(p.time||'')} · ${esc(reasonLabel(reasonOf(p)))}</small><small>${marshalHistoryLabel(p)}</small></div><div class="dash-dialog-gate"><strong>${esc(dashGate(p)||'—')}</strong>${marshallingMode(p)==='unknown'?'<button type="button" data-edit="'+esc(p.id)+'">Bewerken ›</button>':p.registration?'<button data-history-filter-reg="'+esc(p.registration)+'" aria-label="Bekijk alle registraties van '+esc(p.registration)+'">Historie ›</button>':''}</div></div>`).join('')||'<p class="muted">Geen registraties in deze periode.</p>'}</div>`;
+  dialog.innerHTML=`<div class="dash-dialog-head"><div><small>${esc(activityCountLabel(m.rows))}</small><h2>${esc(m.label)}</h2></div><button type="button" data-dash-close aria-label="Sluiten">×</button></div><div class="dash-dialog-list">${m.rows.map(p=>`<div class="dash-dialog-row"><div><b>${esc(p.registration||'—')}</b><small>${esc([p.airline,dashType(p)].filter(Boolean).join(' · '))}</small><small>${esc(historyDateLabel(p.date))} ${esc(p.time||'')} · ${esc(reasonLabel(reasonOf(p)))}${vdgsFailure(p)?' · VDGS-storing':''}</small>${isFollowMe(p)&&followMeReasonLabel(p.followMeReason)?'<small>'+esc(followMeReasonLabel(p.followMeReason))+'</small>':''}<small>${marshalHistoryLabel(p)}</small></div><div class="dash-dialog-gate"><strong>${esc(dashGate(p)||'—')}</strong>${(marshallingMode(p)==='unknown'||reasonOf(p)==='Not specified')?'<button type="button" data-edit="'+esc(p.id)+'">Bewerken ›</button>':p.registration?'<button data-history-filter-reg="'+esc(p.registration)+'" aria-label="Bekijk alle registraties van '+esc(p.registration)+'">Historie ›</button>':''}</div></div>`).join('')||'<p class="muted">Geen registraties in deze periode.</p>'}</div>`;
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
 function dashRenderKeep(selector){
