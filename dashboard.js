@@ -109,13 +109,15 @@ function dashRecapHighlights(d){
   const liveries=d.regs.filter(([r])=>aircraftMeta(r).livery);
   const featured=liveries[0]||topReg;
   const featuredDocking=featured?d.ps.find(p=>dashReg(p)===featured[0]):null;
+  const topRegDocking=topReg?d.ps.find(p=>dashReg(p)===topReg[0]):null;
+  const topRegTies=topReg?d.regs.filter(([,n])=>n===topReg[1]).map(([r])=>r):[];
   const typeRows=type?d.ps.filter(p=>dashType(p)===type[0]&&dashReg(p)):[];
   const typeDocking=typeRows.find(p=>dashReg(p)!==featured?.[0])||typeRows[0];
   const [start]=recapRange(),all=recapPeriod==='Dienst'?[]:dashboardAll();
   const before=all.filter(p=>p.date<start);
   const previousRegs=new Set(before.map(dashReg).filter(Boolean));
   const novel=recapPeriod==='Dienst'?null:d.regs.filter(([r])=>!previousRegs.has(r)).length;
-  return {type,topReg,leadGate,bestDuty,featured,featuredDocking,typeDocking,isLivery:!!liveries.length,novel};
+  return {type,topReg,topRegDocking,topRegTies,leadGate,bestDuty,featured,featuredDocking,typeDocking,isLivery:!!liveries.length,novel};
 }
 function dashRecapPhoto(p){
   if(!p||!dashReg(p))return '';
@@ -135,9 +137,10 @@ function dashStory(d,h){
     add('intro','Jouw marshallingverhaal',`<div class="dash-story-brand"><img src="vest-exact-symbol-192.png" alt="" width="58" height="58"><span>MARSHALLING<br>LOGBOOK</span></div><div class="dash-story-number">${dashNumber(d.n)}</div><h3>Handmatig gemarshald</h3>${change}<p>${esc(period)}</p>`);
     add('record','Hoe je de toestellen hebt gemarshald',`<div class="dash-story-pair"><div><b>${dashNumber(d.modes.manual.length)}</b><small>Volledig handmatig</small></div><div><b>${dashNumber(d.modes.takeover.length)}</b><small>Overgenomen van VDGS</small></div></div><div class="dash-story-callout"><b>${dashNumber(d.modes.stop.length)}</b><span>Handmatig afgestopt</span></div>`);
     add('collection','Jouw collectie',`<div class="dash-story-mark">${recapIcon('types')}</div><div class="dash-story-number">${dashNumber(d.regs.length)}</div><h3>Unieke registraties</h3>${pair(d.types.length,'Vliegtuigtypes',d.air.length,'Maatschappijen')}${h.novel===null?'':`<div class="dash-story-callout"><b>+${dashNumber(h.novel)}</b><span>Nieuwe registraties in je collectie</span></div>`}`);
+    if(h.topReg&&h.topRegDocking)add('aircraft','Meest gemarshalde registratie',`${dashRecapPhoto(h.topRegDocking)}<h3 class="dash-story-aircraft">${esc(h.topReg[0])}</h3><p>${esc([canonicalAirline(h.topRegDocking.airline),dashType(h.topRegDocking)].filter(Boolean).join(' · '))}</p><div class="dash-story-number compact">${dashNumber(h.topReg[1])}×</div><p>Handmatig gemarshald in deze periode.</p>${h.topRegTies.length>1?`<small>Gedeelde eerste plaats${h.topRegTies.length<=4?': '+esc(h.topRegTies.filter(r=>r!==h.topReg[0]).join(', ')):' met '+dashNumber(h.topRegTies.length-1)+' andere registraties'}</small>`:''}${h.isLivery&&h.featured?.[0]===h.topReg[0]?'<small>Door jou als speciale livery gemarkeerd.</small>':''}`);
     if(d.regs.length)add('registrations','Jouw vliegtuigregistraties',`<p><strong>${dashNumber(d.regs.length)}</strong> unieke handmatig gemarshalde toestellen</p><div class="dash-story-reglist" tabindex="0" role="region" aria-label="Alle gemarshalde registraties">${[...d.regs].sort(([a],[b])=>a.localeCompare(b,'nl')).map(([reg,n])=>`<div class="dash-story-reg"><b>${esc(reg)}</b><span>${dashNumber(n)}×</span></div>`).join('')}</div>`);
     if(h.type)add('aircraft','Meest gemarshald type',`${dashRecapPhoto(h.typeDocking)}<h3 class="dash-story-aircraft">${esc(h.type[0])}</h3><div class="dash-story-number compact">${dashNumber(h.type[1])}×</div><p>${Math.round(h.type[1]/d.n*100)}% van jouw dockings in deze periode.</p>`);
-    if(h.featured&&h.featuredDocking)add('aircraft',h.isLivery?'Bijzondere livery':'Meest geziene registratie',`${dashRecapPhoto(h.featuredDocking)}<h3 class="dash-story-aircraft">${esc(h.featured[0])}</h3><p>${esc([canonicalAirline(h.featuredDocking.airline),dashType(h.featuredDocking)].filter(Boolean).join(' · '))}</p><div class="dash-story-number compact">${dashNumber(h.featured[1])}×</div>${h.isLivery?'<small>Door jou als speciale livery gemarkeerd.</small>':''}`);
+    if(h.isLivery&&h.featuredDocking&&h.featured[0]!==h.topReg?.[0])add('aircraft','Bijzondere livery',`${dashRecapPhoto(h.featuredDocking)}<h3 class="dash-story-aircraft">${esc(h.featured[0])}</h3><p>${esc([canonicalAirline(h.featuredDocking.airline),dashType(h.featuredDocking)].filter(Boolean).join(' · '))}</p><div class="dash-story-number compact">${dashNumber(h.featured[1])}×</div><small>Door jou als speciale livery gemarkeerd.</small>`);
     if(h.leadGate)add('apron','Jouw marshallinggebied',`<div class="dash-story-mark">${recapIcon('gate')}</div><span class="dash-story-gate">${esc(h.leadGate[0])}</span><h3>Meest bezochte VOP</h3><p>${dashNumber(h.leadGate[1])} dockings op deze stand.</p>${pair(d.gates.length,'Unieke VOP’s',d.piers.length,'Platforms / pieren')}`);
     if(h.bestDuty)add('record','Jouw drukste dienst',`<div class="dash-story-mark">${recapIcon('record')}</div><div class="dash-story-number">${dashNumber(h.bestDuty.n)}</div><h3>Dockings in één dienst</h3><p>${esc(historyDateLabel(h.bestDuty.d))} · ${esc(dutyNames[h.bestDuty.k]||h.bestDuty.k)}</p>`);
     if(d.medical.length||d.technical.length||d.fail.length||d.afstop.length||d.diversion.length){
@@ -204,7 +207,7 @@ function dashStats(d){
   const cmp=recapComparison(d.n);
   const comparison=cmp?`<div class="dash-hero-comparison"><strong class="${cmp.delta>0?'recap-up':cmp.delta<0?'recap-down':''}">${esc(cmp.display+cmp.unit)}</strong><small>${esc(cmp.label)}: ${dashNumber(cmp.old)}</small></div>`:'';
   return `<section class="dash-hero"><h2>Marshalling Dashboard</h2>${dashPeriodControls()}<div class="dash-hero-banner"><span>${esc(dashPeriodName())}</span><div class="dash-hero-total"><div><div class="dash-big">${dashNumber(d.n)}</div><strong>Handmatig gemarshald</strong></div><div class="dash-hero-icon" aria-hidden="true">${paddles()}</div></div>${comparison}</div>${dashModeBreakdown(d)}<div class="dash-metrics">${metrics.map(([n,k])=>`<div><b>${dashNumber(n)}</b><small>${esc(k)}</small></div>`).join('')}</div></section>
-  ${dashSection('Overige werkzaamheden',dashActivities(d),true)}
+  ${dashSection('Overige werkzaamheden',dashActivities(d))}
   ${dashSection('Handmatig gemarshald per datum',dashTrend(d),recapPeriod!=='Dienst')}
   ${dashSection('Top 3 ranglijsten',`<div class="dash-rankhead"><h3>Vliegtuigtypes</h3><button data-dash-photos aria-pressed="${dashboardPhotos}">${dashboardPhotos?'Foto’s verbergen':'Foto’s laden'}</button></div>${dashRank(d.ps,d.types,dashType,{photo:true})}<h3>Registraties</h3>${dashRank(d.ps,d.regs,dashReg,{photo:true})}<h3>Maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline))}<h3>VOP’s</h3>${dashRank(d.ps,d.gates,dashGate)}`,true)}
   ${dashSection('Uitgebreide ranglijsten',`<h3>Top 5 vliegtuigtypes</h3>${dashRank(d.ps,d.types,dashType,{limit:5})}<h3>Top 10 registraties</h3>${dashRank(d.ps,d.regs,dashReg,{limit:10})}<h3>Top 5 maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline),{limit:5})}<h3>Top 5 VOP’s</h3>${dashRank(d.ps,d.gates,dashGate,{limit:5})}`)}
