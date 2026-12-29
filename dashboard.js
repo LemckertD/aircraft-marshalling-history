@@ -8,7 +8,7 @@ const dashReg = p => p.registration ? formatRegistration(p.registration) : '';
 const dashDuties = ps => new Set(ps.map(shiftInfo).filter(x=>x.k!=='Unknown').map(x=>x.d+'|'+x.k)).size;
 const dashboardAll = () => recapRows(['0000-01-01','9999-12-31'],'Alles');
 function dashPeriodControls(){
-  return `<div class="recap-tabs" aria-label="Periode">${['Dienst','Week','Maand','Jaar','Alles'].map(k=>`<button data-recapperiod="${k}" aria-pressed="${k===recapPeriod}" class="${k===recapPeriod?'primary':''}">${k}</button>`).join('')}</div>
+  return `<div class="recap-tabs" aria-label="Periode">${['Alles','Jaar','Maand','Week','Dienst'].map(k=>`<button data-recapperiod="${k}" aria-pressed="${k===recapPeriod}" class="${k===recapPeriod?'primary':''}">${k}</button>`).join('')}</div>
   ${recapPeriod==='Alles'?'':`<div class="recap-date-field"><label for="recapDateToggle">Referentiedatum</label><button type="button" id="recapDateToggle" aria-expanded="false" aria-controls="recapDateCalendar">${esc(recapDate.split('-').reverse().join('-'))}<span aria-hidden="true">▾</span></button><div id="recapDateCalendar" hidden></div></div>`}
   ${recapPeriod==='Dienst'?'<label>Dienst<select id="recapduty">'+dutyOptions(recapDuty,false,true).replace('<option value="All" >Alle diensten</option>','')+'</select></label>':''}`;
 }
