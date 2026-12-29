@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 6,
+  "version": 7,
   "updatedAt": "2026-12-29",
   "types": [
     [
@@ -137,7 +137,7 @@
       "35",
       "35.1",
       "4",
-      "CS1,CS100,BCS1"
+      "CS1,CS100,BCS1,BD-500-1A10,CS-100-BD-500-1A10,A220-100-BD-500-1A10,Bombardier CS100,Bombardier CSeries CS100,Bombardier BD-500-1A10,Bombardier CS-100-BD-500-1A10,Airbus BD-500-1A10,Airbus CS-100-BD-500-1A10"
     ],
     [
       "223",
@@ -145,7 +145,7 @@
       "38.7",
       "35.1",
       "4",
-      "CS3,CS300,BCS3"
+      "CS3,CS300,BCS3,BD-500-1A11,CS-300-BD-500-1A11,A220-300-BD-500-1A11,Bombardier CS300,Bombardier CSeries CS300,Bombardier BD-500-1A11,Bombardier CS-300-BD-500-1A11,Airbus BD-500-1A11,Airbus CS-300-BD-500-1A11"
     ],
     [
       "318",
@@ -2817,6 +2817,10 @@
     "PHHZW": {
       "type": "73H",
       "airline": "Transavia"
+    },
+    "YLCSD": {
+      "type": "223",
+      "airline": "Air Baltic"
     }
   }
 }
