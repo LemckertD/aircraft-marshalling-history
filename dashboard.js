@@ -157,7 +157,7 @@ function dashStory(d,h){
     <div class="dash-story-nav"><button type="button" data-dash-story="-1" aria-label="Vorige kaart" ${slides.length===1?'disabled':''}>‹</button><div class="dash-story-dots">${slides.map((_,i)=>`<button type="button" data-dash-story-index="${i}" aria-label="Kaart ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" data-dash-story="1" aria-label="Volgende kaart" ${slides.length===1?'disabled':''}>›</button></div>
     <p id="dashStoryStatus" class="dash-story-status" aria-live="polite">Kaart 1 van ${slides.length}</p>
     <button type="button" class="primary wide dash-recap-download" id="recapdownload" ${d.n?'':'disabled'}>Recap als PNG opslaan</button>
-    <small class="dash-share-note">De afbeelding bevat alleen totalen en hoogtepunten; geen registraties, VOP’s, foto’s of storingsmeldingen.</small>
+    <small class="dash-share-note">De afbeelding bevat totalen, hoogtepunten en de meest gemarshalde registratie; geen VOP’s, foto’s of storingsmeldingen.</small>
   </section>`;
 }
 function dashRecap(d){
@@ -257,7 +257,7 @@ document.addEventListener('keydown',e=>{const t=e.target.closest('g[data-dash-ma
 document.addEventListener('scroll',e=>{if(e.target.id==='dashStory')dashUpdateStory(e.target)},true);
 
 /* Export the chosen period as a local, theme-matched story poster. No external photos,
-   exact registrations, stand positions, or special/technical/medical events in the PNG. */
+   stand positions, or special/technical/medical events in the PNG. Only the top registration is included. */
 function dashRecapPNG(){
   const d=dashData(recapActivityRows());if(!d.n)return;
   const h=dashRecapHighlights(d),c=document.createElement('canvas');c.width=1080;c.height=1920;
@@ -280,7 +280,7 @@ function dashRecapPNG(){
   text(`${dashNumber(d.modes.manual.length)} volledig · ${dashNumber(d.modes.takeover.length)} overgenomen · ${dashNumber(d.modes.stop.length)} afgestopt`,70,678,27,muted,650);
   const metrics=[[d.regs.length,'Unieke registraties'],[d.types.length,'Vliegtuigtypes'],[d.air.length,'Maatschappijen'],[dashDuties(d.activities),'Diensten']];
   metrics.forEach(([n,k],i)=>{const left=70+(i%2)*480,top=700+Math.floor(i/2)*164;rect(left,top,460,146);text(dashNumber(n),left+24,top+69,58,accent,800,412);text(k,left+24,top+120,32,ink,650,412)});
-  const highlights=[['MEEST GEMARSHALDE TYPE',h.type? h.type[0]+' · '+dashNumber(h.type[1])+'×':'—'],['MEEST GEZIENE MAATSCHAPPIJ',d.air[0]?d.air[0][0]+' · '+dashNumber(d.air[0][1])+'×':'—']];
+  const highlights=[['MEEST GEMARSHALDE TYPE',h.type? h.type[0]+' · '+dashNumber(h.type[1])+'×':'—'],['MEEST GEMARSHALDE REGISTRATIE',h.topReg?h.topReg[0]+' · '+dashNumber(h.topReg[1])+'×'+(h.topRegTies.length>1?' (gedeeld)':''):'—']];
   if(h.bestDuty)highlights.push(['DRUKSTE DIENST',dashNumber(h.bestDuty.n)+' dockings']);
   else highlights.push(['UNIEKE VOP’S',dashNumber(d.gates.length)]);
   highlights.forEach(([label,value],i)=>{const top=1070+i*183;rect(70,top,940,160);fill(accent,70,top+24,8,112);text(label,102,top+51,27,muted,650,865);text(value,102,top+114,46,ink,800,865)});
