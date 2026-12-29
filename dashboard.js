@@ -31,10 +31,10 @@ function dashRank(ps,entries,fn,{limit=3,photo=false}={}){
 function dashSection(title,content,open=false){return `<section class="dash-section"><details ${open?'open':''}><summary>${esc(title)}</summary><div class="dash-section-body">${content}</div></details></section>`;}
 function dashRecords(d){
   const bestDay=tallyRec(d.ps,p=>p.date)[0],bestMonth=tallyRec(d.ps,p=>p.date?.slice(0,7))[0];
-  const largest=d.ps.map(p=>({p,t:recognize(recordType(p))})).filter(x=>Number(x.t?.[3])>0).sort((a,b)=>Number(b.t[3])-Number(a.t[3]))[0];
+  const largest=d.ps.map(p=>({p,t:recognize(recordType(p))||recognize(p.type)||recognize(p.typeRaw)})).filter(x=>Number.isFinite(Number(x.t?.[3]))&&Number(x.t[3])>0).sort((a,b)=>Number(b.t[3])-Number(a.t[3]))[0];
   const bestDuty=dashBestDuty(d.ps);
   const record=(label,value,sub='')=>`<div class="dash-record"><small>${esc(label)}</small><b>${esc(value)}</b><small>${esc(sub)}</small></div>`;
-  return '<div class="dash-recordgrid">'+record('Drukste dienst',bestDuty?dashNumber(bestDuty.n)+' dockings':'—',bestDuty?historyDateLabel(bestDuty.d)+' · '+dutyNames[bestDuty.k]:'')+record('Drukste kalenderdag',bestDay?dashNumber(bestDay[1])+' dockings':'—',bestDay?historyDateLabel(bestDay[0]):'')+record('Drukste maand',bestMonth?dashNumber(bestMonth[1])+' dockings':'—',bestMonth?.[0]||'')+record('Grootste bekende spanwijdte',largest?Number(largest.t[3]).toLocaleString('nl-NL')+' m':'—',largest?dashType(largest.p):'')+record('Meest bezochte VOP',d.gates[0]?.[0]||'—',d.gates[0]?dashNumber(d.gates[0][1])+' dockings':'')+'</div>';
+  return '<div class="dash-recordgrid">'+record('Drukste dienst',bestDuty?dashNumber(bestDuty.n)+' dockings':'—',bestDuty?historyDateLabel(bestDuty.d)+' · '+dutyNames[bestDuty.k]:'')+record('Drukste kalenderdag',bestDay?dashNumber(bestDay[1])+' dockings':'—',bestDay?historyDateLabel(bestDay[0]):'')+record('Drukste maand',bestMonth?dashNumber(bestMonth[1])+' dockings':'—',bestMonth?.[0]||'')+record('Breedste spanwijdte',largest?Number(largest.t[3]).toLocaleString('nl-NL')+' m':'—',largest?shortLabel(largest.t):'')+record('Meest bezochte VOP',d.gates[0]?.[0]||'—',d.gates[0]?dashNumber(d.gates[0][1])+' dockings':'')+'</div>';
 }
 function dashTrend(d){
   if(!d.n)return '<p class="muted">Nog geen activiteit in deze periode.</p>';
