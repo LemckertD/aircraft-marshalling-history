@@ -127,3 +127,25 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 #results.history-grouped .history-shift-current>.history-day-items{padding-top:2px}
 #results.history-grouped .history-shift-empty{margin:0;padding:13px 10px 15px;font-size:13px}
 @media(max-width:350px){#results.history-grouped .history-shift>summary{padding:10px 8px;gap:6px}#results.history-grouped .history-shift-title>strong{font-size:14px}#results.history-grouped .history-shift-count{font-size:11px}}
+
+/* First-run personalisation, using the active app palette. */
+html.onboarding-active main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.onboarding-card{max-width:540px;margin:12px auto 0;padding:clamp(16px,5vw,28px)}
+.onboarding-intro{text-align:center;margin-bottom:24px}
+.onboarding-mark{display:grid;place-items:center;width:68px;height:68px;background:var(--amh-brand-accent,#ffd229);border-radius:24px;margin:2px auto 16px}
+.onboarding-mark svg{width:42px;height:42px}
+.onboarding-intro h2{font-size:clamp(23px,6vw,29px);line-height:1.16;margin:0 0 8px;letter-spacing:-.025em}
+.onboarding-intro p{margin:0;color:var(--amh-9aaec8,#9aaec8);font-size:15px}
+#onboardingForm{display:grid;gap:18px}
+#onboardingForm label{font-weight:600;margin:0}
+#onboardingForm input{min-height:48px;display:block;margin-top:8px;font-weight:400;min-width:0}
+#onboardingForm input[type=date]{color-scheme:dark;max-width:100%}
+#onboardingForm small{font-weight:400;display:block;line-height:1.45;margin-top:7px}
+.onboarding-themes{border:0;padding:0;margin:0;min-width:0}
+.onboarding-themes legend{font-weight:600;margin-bottom:10px;padding:0}
+.onboarding-status{color:var(--amh-brand-accent,#ffd229);font-size:14px;margin:0}
+.onboarding-status:empty{display:none}
+#onboardingForm .onboarding-start{width:100%;display:flex;align-items:center;justify-content:center;position:relative;min-height:52px;font-weight:700;font-size:17px}
+.onboarding-start span{position:absolute;right:18px;font-size:24px}
+#onboardingForm .onboarding-footer{margin:0;text-align:center}
+@media(min-width:700px){.onboarding-card{margin-top:24px}}
