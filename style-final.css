@@ -169,3 +169,8 @@ html.onboarding-active main{padding-bottom:calc(24px + env(safe-area-inset-botto
 .vdgs-issue-variant span{overflow-wrap:anywhere;min-width:0;color:var(--amh-a8bdce,#a8bdce)}
 .vdgs-issue-variant b{flex-shrink:0;font-variant-numeric:tabular-nums}
 .vdgs-issue-missing{opacity:.85}
+
+/* Native mobile picker, with a separate optional description. */
+.vdgs-field .vdgs-issue-label{display:block;margin-top:12px}
+.vdgs-field #vdgsIssueChoice,.vdgs-field #vdgsIssueNote{width:100%;margin-top:5px}
+.vdgs-field #vdgsIssueNote{min-height:64px;resize:vertical}
