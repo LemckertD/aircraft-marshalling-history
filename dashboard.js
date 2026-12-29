@@ -13,8 +13,10 @@ function dashPeriodControls(){
   ${recapPeriod==='Dienst'?'<label>Dienst<select id="recapduty">'+dutyOptions(recapDuty,false,true).replace('<option value="All" >Alle diensten</option>','')+'</select></label>':''}`;
 }
 function dashData(activities){
-  const ps=activities.filter(isDocking),aanpikkers=activities.filter(isAanpikker);
-  return {ps,aanpikkers,n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(ps,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:ps.filter(vdgsFailure),medical:ps.filter(isMedical),technical:ps.filter(isTechnical),afstop:ps.filter(isAfstopper),diversion:ps.filter(isDiversion)};
+  const modes={manual:[],takeover:[],stop:[],none:[],unknown:[]};
+  for(const p of activities)modes[marshallingMode(p)].push(p);
+  const ps=activities.filter(isDocking),aanpikkers=activities.filter(isAanpikker),followMe=activities.filter(isFollowMe),monitor=activities.filter(p=>reasonOf(p)==='VDGS Monitoring'),nonManualFaults=modes.none.filter(vdgsFailure),other=modes.none.filter(p=>!isFollowMe(p)&&!isAanpikker(p)&&reasonOf(p)!=='VDGS Monitoring'&&!vdgsFailure(p));
+  return {activities,modes,ps,aanpikkers,followMe,monitor,nonManualFaults,other,n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(ps,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:activities.filter(vdgsFailure),medical:activities.filter(isMedical),technical:activities.filter(isTechnical),afstop:ps.filter(p=>marshallingMode(p)==='stop'||isAfstopper(p)),diversion:activities.filter(isDiversion)};
 }
 function dashMatch(rows,label){const id=String(++dashboardMatchId);dashboardMatches.set(id,{rows,label});return id;}
 function dashRank(ps,entries,fn,{limit=3,photo=false}={}){
@@ -23,7 +25,7 @@ function dashRank(ps,entries,fn,{limit=3,photo=false}={}){
   return '<div class="dash-ranklist">'+entries.slice(0,limit).map(([k,n],i)=>{
     const matching=ps.filter(p=>String(fn(p)??'').trim()===k),id=dashMatch(matching,k),r=photo?tallyRec(matching,dashReg)[0]?.[0]:null;
     const rank=entries.findIndex(x=>x[1]===n)+1, pct=Math.round(n/total*100);
-    return `<div class="dash-rankitem"><button type="button" data-dash-match="${id}" class="dash-rank" aria-label="${esc(k)}, ${n} dockings, bekijk registraties"><span class="dash-medal medal-${rank}">${rank}</span><span class="dash-rank-body"><strong>${esc(k)}</strong><span class="dash-bar"><i style="width:${100*n/max}%"></i></span></span><span class="dash-rank-count"><b>${dashNumber(n)}×</b><small>${pct}%</small></span><span aria-hidden="true">›</span></button>${r&&dashboardPhotos?'<div class="dash-rankphoto"><small>Voorbeeldregistratie: '+esc(r)+'</small><div class="photo recap-aircraft-photo" data-reg="'+esc(r)+'"></div></div>':''}</div>`;
+    return `<div class="dash-rankitem"><button type="button" data-dash-match="${id}" class="dash-rank" aria-label="${esc(k)}, ${n} gemarshald, bekijk registraties"><span class="dash-medal medal-${rank}">${rank}</span><span class="dash-rank-body"><strong>${esc(k)}</strong><span class="dash-bar"><i style="width:${100*n/max}%"></i></span></span><span class="dash-rank-count"><b>${dashNumber(n)}×</b><small>${pct}%</small></span><span aria-hidden="true">›</span></button>${r&&dashboardPhotos?'<div class="dash-rankphoto"><small>Voorbeeldregistratie: '+esc(r)+'</small><div class="photo recap-aircraft-photo" data-reg="'+esc(r)+'"></div></div>':''}</div>`;
   }).join('')+'</div>';
 }
 function dashSection(title,content,open=false){return `<section class="dash-section"><details ${open?'open':''}><summary>${esc(title)}</summary><div class="dash-section-body">${content}</div></details></section>`;}
@@ -56,7 +58,7 @@ function dashTrend(d){
 function dashReasons(d){
   const colors=['#d7c873','#6db0ea','#68c9ab','#ac9be8','#ff9273','#51cbd1','#a5b2bf','#7c8798'];let pos=0;
   const stops=d.reasons.map(([,n],i)=>{const a=pos;pos+=100*n/Math.max(1,d.n);return colors[i%colors.length]+' '+a+'% '+pos+'%';});
-  return `<div class="dash-reasons"><div class="dash-ring" style="--ring:${stops.length?'conic-gradient('+stops.join(',')+')':'var(--dash-line)'}"><div><b>${dashNumber(d.n)}</b><small>Dockings</small></div></div><div class="dash-reasonlegend">${d.reasons.map(([k,n],i)=>`<button data-dash-match="${dashMatch(d.ps.filter(p=>reasonLabel(reasonOf(p))===k),k)}"><i style="background:${colors[i%colors.length]}"></i><span>${esc(k)}</span><b>${n}</b></button>`).join('')||'<p class="muted">Geen gegevens.</p>'}</div></div>`;
+  return `<div class="dash-reasons"><div class="dash-ring" style="--ring:${stops.length?'conic-gradient('+stops.join(',')+')':'var(--dash-line)'}"><div><b>${dashNumber(d.n)}</b><small>Gemarshald</small></div></div><div class="dash-reasonlegend">${d.reasons.map(([k,n],i)=>`<button data-dash-match="${dashMatch(d.ps.filter(p=>reasonLabel(reasonOf(p))===k),k)}"><i style="background:${colors[i%colors.length]}"></i><span>${esc(k)}</span><b>${n}</b></button>`).join('')||'<p class="muted">Geen gegevens.</p>'}</div></div>`;
 }
 function dashAchievements(){
   const all=dashData(dashboardAll());
@@ -129,9 +131,10 @@ function dashStory(d,h){
   const slides=[];
   const add=(style,label,body)=>slides.push({style,label,body});
   if(!d.n){
-    add('empty','Je recap begint hier',`<div class="dash-story-mark">${paddles()}</div><h3>Geen dockings in deze periode</h3><p>Kies een andere periode of registreer je volgende docking.</p>`);
+    add('empty','Je recap begint hier',`<div class="dash-story-mark">${paddles()}</div><h3>Geen handmatig gemarshallede toestellen in deze periode</h3><p>Kies een andere periode of registreer je volgende docking.</p>`);
   }else{
-    add('intro','Jouw marshallingverhaal',`<div class="dash-story-brand"><img src="vest-exact-symbol-192.png" alt="" width="58" height="58"><span>MARSHALLING<br>LOGBOOK</span></div><div class="dash-story-number">${dashNumber(d.n)}</div><h3>Dockings geregistreerd</h3>${change}<p>${esc(period)}</p>`);
+    add('intro','Jouw marshallingverhaal',`<div class="dash-story-brand"><img src="vest-exact-symbol-192.png" alt="" width="58" height="58"><span>MARSHALLING<br>LOGBOOK</span></div><div class="dash-story-number">${dashNumber(d.n)}</div><h3>Handmatig gemarshald</h3>${change}<p>${esc(period)}</p>`);
+    add('record','Hoe je de toestellen hebt gemarshald',`<div class="dash-story-pair"><div><b>${dashNumber(d.modes.manual.length)}</b><small>Volledig handmatig</small></div><div><b>${dashNumber(d.modes.takeover.length)}</b><small>Overgenomen van VDGS</small></div></div><div class="dash-story-callout"><b>${dashNumber(d.modes.stop.length)}</b><span>Handmatig afgestopt</span></div>`);
     add('collection','Jouw collectie',`<div class="dash-story-mark">${recapIcon('types')}</div><div class="dash-story-number">${dashNumber(d.regs.length)}</div><h3>Unieke registraties</h3>${pair(d.types.length,'Vliegtuigtypes',d.air.length,'Maatschappijen')}${h.novel===null?'':`<div class="dash-story-callout"><b>+${dashNumber(h.novel)}</b><span>Nieuwe registraties in je collectie</span></div>`}`);
     if(h.type)add('aircraft','Meest gemarshald type',`${dashRecapPhoto(h.typeDocking)}<h3 class="dash-story-aircraft">${esc(h.type[0])}</h3><div class="dash-story-number compact">${dashNumber(h.type[1])}×</div><p>${Math.round(h.type[1]/d.n*100)}% van jouw dockings in deze periode.</p>`);
     if(h.featured&&h.featuredDocking)add('aircraft',h.isLivery?'Bijzondere livery':'Meest geziene registratie',`${dashRecapPhoto(h.featuredDocking)}<h3 class="dash-story-aircraft">${esc(h.featured[0])}</h3><p>${esc([canonicalAirline(h.featuredDocking.airline),dashType(h.featuredDocking)].filter(Boolean).join(' · '))}</p><div class="dash-story-number compact">${dashNumber(h.featured[1])}×</div>${h.isLivery?'<small>Door jou als speciale livery gemarkeerd.</small>':''}`);
@@ -139,11 +142,12 @@ function dashStory(d,h){
     if(h.bestDuty)add('record','Jouw drukste dienst',`<div class="dash-story-mark">${recapIcon('record')}</div><div class="dash-story-number">${dashNumber(h.bestDuty.n)}</div><h3>Dockings in één dienst</h3><p>${esc(historyDateLabel(h.bestDuty.d))} · ${esc(dutyNames[h.bestDuty.k]||h.bestDuty.k)}</p>`);
     if(d.medical.length||d.technical.length||d.fail.length||d.afstop.length||d.diversion.length){
       const specials=[['Medical',d.medical.length,'medical'],['Technisch',d.technical.length,'technical'],['VDGS-storing',d.fail.length,'warning'],['Afstoppers',d.afstop.length,'afstopper'],['Uitwijkers',d.diversion.length,'diversion']];
-      add('moments','Bijzondere dockings',`<div class="dash-story-specials">${specials.map(([label,n,icon])=>`<div><span class="recap-special-icon ${icon}">${recapIcon(icon)}</span><b class="${icon}">${dashNumber(n)}</b><small>${esc(label)}</small></div>`).join('')}</div><p>De aantallen kunnen elkaar overlappen.</p>`);
+      add('moments','Bijzondere registraties',`<div class="dash-story-specials">${specials.map(([label,n,icon])=>`<div><span class="recap-special-icon ${icon}">${recapIcon(icon)}</span><b class="${icon}">${dashNumber(n)}</b><small>${esc(label)}</small></div>`).join('')}</div><p>De aantallen kunnen elkaar overlappen.</p>`);
     }
     if(h.milestone)add('milestone','Een persoonlijke mijlpaal',`<div class="dash-story-award" aria-hidden="true">★</div><div class="dash-story-number">${dashNumber(h.milestone)}</div><h3>Dockings in je logboek</h3><p>Deze mijlpaal heb je in de gekozen periode bereikt.</p>`);
-    add('finish','Een periode om op terug te kijken',`<div class="dash-story-mark">${paddles()}</div><div class="dash-story-number">${dashNumber(d.n)}</div><h3>Dockings · ${esc(period)}</h3>${pair(d.regs.length,'Registraties',dashDuties(d.ps),'Diensten')}<p>Bewaar je terugblik als afbeelding.</p>`);
+    add('finish','Een periode om op terug te kijken',`<div class="dash-story-mark">${paddles()}</div><div class="dash-story-number">${dashNumber(d.n)}</div><h3>Handmatig gemarshald · ${esc(period)}</h3>${pair(d.regs.length,'Registraties',dashDuties(d.ps),'Diensten')}<p>Bewaar je terugblik als afbeelding.</p>`);
   }
+  if(d.modes.none.length||d.modes.unknown.length||d.followMe.length||d.aanpikkers.length||d.monitor.length){add('record','Overige werkzaamheden',`${pair(d.followMe.length,'Follow-Me',d.aanpikkers.length,'Aanpikkers')}${pair(d.monitor.length,'VDGS monitoren',d.modes.none.length,'Niet handmatig')}${d.modes.unknown.length?`<p>${dashNumber(d.modes.unknown.length)} historische registraties nog niet vastgesteld.</p>`:''}<small>Werkzaamheden kunnen elkaar overlappen.</small>`)}
   return `<section class="dash-story-section">
     <div class="dash-story-header"><h2>Jouw Recap</h2><small>Swipe of gebruik de pijlen</small></div>
     <div class="dash-story-track" id="dashStory" tabindex="0" role="region" aria-label="Swipebare marshalling recap">${slides.map(({style,label,body},i)=>`<article class="dash-story-slide story-${style}" aria-label="Kaart ${i+1} van ${slides.length}"><small class="dash-story-kicker">${esc(period)}</small><h2>${esc(label)}</h2><div class="dash-story-content">${body}</div><span class="dash-story-index">${i+1} / ${slides.length}</span></article>`).join('')}</div>
@@ -187,21 +191,30 @@ function dashCalendar(d){
   for(let i=1;i<=days;i++){const date=month+'-'+String(i).padStart(2,'0'),v=counts.get(date)||0;cells+=`<button data-recapday="${date}" class="${v?'recap-day-active':''} ${v>=10?'recap-day-busy':''}" aria-label="${historyDateLabel(date)}, ${v} dockings">${i}<small>${v||'–'}</small></button>`}
   return `<p class="muted">${esc(new Date(y,m-1,1).toLocaleDateString('nl-NL',{month:'long',year:'numeric'}))} · tik op een datum voor de historie.</p><div class="recap-calendar">${cells}</div>`;
 }
+function dashModeBreakdown(d){
+ const parts=[['Volledig handmatig',d.modes.manual],['Overgenomen van VDGS',d.modes.takeover],['Afgestopt',d.modes.stop]];
+ return '<div class="dash-mode-grid">'+parts.map(([label,rows])=>'<button type="button" class="dash-mode-item" data-dash-match="'+dashMatch(rows,label)+'"><b>'+dashNumber(rows.length)+'</b><small>'+esc(label)+'</small></button>').join('')+'</div>';
+}
+function dashActivities(d){
+ const rows=[['Follow-Me / voorrijden',d.followMe],['Aanpikkers',d.aanpikkers],['VDGS monitoren',d.monitor],['VDGS-storing zonder handmatig marshallen',d.nonManualFaults],['Overige niet-handmatige werkzaamheden',d.other]];
+ const line=(label,list)=>'<button type="button" class="dash-activity-row" data-dash-match="'+dashMatch(list,label)+'"><span>'+esc(label)+'</span><b>'+dashNumber(list.length)+'</b><span aria-hidden="true">›</span></button>';
+ return '<div class="dash-activity-total"><span>Totaal logboekregistraties</span><b>'+dashNumber(d.activities.length)+'</b></div>'+line('Niet handmatig gemarshald',d.modes.none)+(d.modes.unknown.length?'<div class="dash-unknown"><b>Historie controleren</b>'+line('Handmatige status nog onbekend',d.modes.unknown)+'<small>Niet meegeteld als handmatig gemarshald. Open een registratie om dit aan te geven.</small></div>':line('Handmatige status nog onbekend',d.modes.unknown))+'<h3>Werkzaamheden</h3>'+rows.map(([label,list])=>line(label,list)).join('')+'<small class="muted">Een combinatie, zoals voorrijden én marshallen, kan in meerdere werkzaamheden voorkomen. Het toestel telt maar één keer mee als handmatig gemarshald.</small>';
+}
 function dashStats(d){
-  const metrics=[[d.regs.length,'Registraties','aircraft'],[d.types.length,'Vliegtuigtypes','types'],[d.air.length,'Maatschappijen','airline'],[d.gates.length,'VOP’s','gate'],[dashDuties(d.ps),'Diensten','record'],[d.fail.length,'VDGS-storingen','warning']];
+  const metrics=[[d.regs.length,'Registraties','aircraft'],[d.types.length,'Vliegtuigtypes','types'],[d.air.length,'Maatschappijen','airline'],[d.gates.length,'VOP’s','gate'],[dashDuties(d.activities),'Diensten','record'],[d.fail.length,'VDGS-storingen','warning']];
   const cmp=recapComparison(d.n);
   const comparison=cmp?`<div class="dash-hero-comparison"><strong class="${cmp.delta>0?'recap-up':cmp.delta<0?'recap-down':''}">${esc(cmp.display+cmp.unit)}</strong><small>${esc(cmp.label)}: ${dashNumber(cmp.old)}</small></div>`:'';
-  return `<section class="dash-hero"><h2>Marshalling Dashboard</h2>${dashPeriodControls()}<div class="dash-hero-banner"><span>${esc(dashPeriodName())}</span><div class="dash-hero-total"><div><div class="dash-big">${dashNumber(d.n)}</div><strong>Dockings geregistreerd</strong></div><div class="dash-hero-icon" aria-hidden="true">${paddles()}</div></div>${comparison}</div><div class="dash-metrics">${metrics.map(([n,k,icon])=>`<div><span class="dash-metric-icon ${icon}">${recapIcon(icon)}</span><b>${dashNumber(n)}</b><small>${esc(k)}</small></div>`).join('')}</div></section>
-  ${dashSection('Activiteit per datum',dashTrend(d),recapPeriod!=='Dienst')}
+  return `<section class="dash-hero"><h2>Marshalling Dashboard</h2>${dashPeriodControls()}<div class="dash-hero-banner"><span>${esc(dashPeriodName())}</span><div class="dash-hero-total"><div><div class="dash-big">${dashNumber(d.n)}</div><strong>Handmatig gemarshald</strong></div><div class="dash-hero-icon" aria-hidden="true">${paddles()}</div></div>${comparison}</div>${dashModeBreakdown(d)}<div class="dash-metrics">${metrics.map(([n,k,icon])=>`<div><span class="dash-metric-icon ${icon}">${recapIcon(icon)}</span><b>${dashNumber(n)}</b><small>${esc(k)}</small></div>`).join('')}</div></section>
+  ${dashSection('Overige werkzaamheden',dashActivities(d),true)}
+  ${dashSection('Handmatig gemarshald per datum',dashTrend(d),recapPeriod!=='Dienst')}
   ${dashSection('Top 3 ranglijsten',`<div class="dash-rankhead"><h3>Vliegtuigtypes</h3><button data-dash-photos aria-pressed="${dashboardPhotos}">${dashboardPhotos?'Foto’s verbergen':'Foto’s laden'}</button></div>${dashRank(d.ps,d.types,dashType,{photo:true})}<h3>Registraties</h3>${dashRank(d.ps,d.regs,dashReg,{photo:true})}<h3>Maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline))}<h3>VOP’s</h3>${dashRank(d.ps,d.gates,dashGate)}`,true)}
   ${dashSection('Uitgebreide ranglijsten',`<h3>Top 5 vliegtuigtypes</h3>${dashRank(d.ps,d.types,dashType,{limit:5})}<h3>Top 10 registraties</h3>${dashRank(d.ps,d.regs,dashReg,{limit:10})}<h3>Top 5 maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline),{limit:5})}<h3>Top 5 VOP’s</h3>${dashRank(d.ps,d.gates,dashGate,{limit:5})}`)}
   ${dashSection('Schiphol heatmap',dashMap(d))}
   ${dashSection('Persoonlijke records',dashRecords(d))}
   ${dashSection('Vliegtuigstatistieken',dashFleet(d))}
   ${dashSection('Dockingsredenen · '+d.n,dashReasons(d))}
-  ${d.aanpikkers.length?dashSection('Aanpikkers · '+d.aanpikkers.length,`<p class="muted">Deze registraties tellen niet mee als docking.</p><button class="wide" data-dash-match="${dashMatch(d.aanpikkers,'Aanpikkers')}">Bekijk aanpikkers ›</button>`):''}
-  ${dashSection('Bijzondere dockings',dashSpecials(d))}
-  ${vdgsStats(d.ps)}
+  ${dashSection('Bijzondere registraties',dashSpecials(d))}
+  ${vdgsStats(d.activities)}
   ${dashSection('Kalender',dashCalendar(d))}
   ${dashSection('Mijlpalen',dashAchievements())}`;
 }
@@ -212,11 +225,11 @@ function dashboardView(){
   let content;
   if(dashboardTab==='stats')content=dashStats(d);
   else content=dashRecap(d);
-  return '<div class="dash-page">'+tabs+content+'</div><dialog id="dashMatchDialog" class="dash-dialog" aria-label="Bijbehorende dockings"></dialog>';
+  return '<div class="dash-page">'+tabs+content+'</div><dialog id="dashMatchDialog" class="dash-dialog" aria-label="Bijbehorende registraties"></dialog>';
 }
 function dashOpenMatch(id){
   const m=dashboardMatches.get(id),dialog=document.getElementById('dashMatchDialog');if(!m||!dialog)return;
-  dialog.innerHTML=`<div class="dash-dialog-head"><div><small>${esc(activityCountLabel(m.rows))}</small><h2>${esc(m.label)}</h2></div><button type="button" data-dash-close aria-label="Sluiten">×</button></div><div class="dash-dialog-list">${m.rows.map(p=>`<div class="dash-dialog-row"><div><b>${esc(p.registration||'—')}</b><small>${esc([p.airline,dashType(p)].filter(Boolean).join(' · '))}</small><small>${esc(historyDateLabel(p.date))} ${esc(p.time||'')} · ${esc(reasonLabel(reasonOf(p)))}</small></div><div class="dash-dialog-gate"><strong>${esc(dashGate(p)||'—')}</strong>${p.registration?'<button data-history-filter-reg="'+esc(p.registration)+'" aria-label="Bekijk alle dockings van '+esc(p.registration)+'">Historie ›</button>':''}</div></div>`).join('')||'<p class="muted">Geen dockings in deze periode.</p>'}</div>`;
+  dialog.innerHTML=`<div class="dash-dialog-head"><div><small>${esc(activityCountLabel(m.rows))}</small><h2>${esc(m.label)}</h2></div><button type="button" data-dash-close aria-label="Sluiten">×</button></div><div class="dash-dialog-list">${m.rows.map(p=>`<div class="dash-dialog-row"><div><b>${esc(p.registration||'—')}</b><small>${esc([p.airline,dashType(p)].filter(Boolean).join(' · '))}</small><small>${esc(historyDateLabel(p.date))} ${esc(p.time||'')} · ${esc(reasonLabel(reasonOf(p)))}</small><small>${marshalHistoryLabel(p)}</small></div><div class="dash-dialog-gate"><strong>${esc(dashGate(p)||'—')}</strong>${marshallingMode(p)==='unknown'?'<button type="button" data-edit="'+esc(p.id)+'">Bewerken ›</button>':p.registration?'<button data-history-filter-reg="'+esc(p.registration)+'" aria-label="Bekijk alle registraties van '+esc(p.registration)+'">Historie ›</button>':''}</div></div>`).join('')||'<p class="muted">Geen registraties in deze periode.</p>'}</div>`;
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
 function dashRenderKeep(selector){
@@ -244,7 +257,7 @@ document.addEventListener('scroll',e=>{if(e.target.id==='dashStory')dashUpdateSt
 /* Export the chosen period as a local, theme-matched story poster. No external photos,
    exact registrations, stand positions, or special/technical/medical events in the PNG. */
 function dashRecapPNG(){
-  const d=dashData(recapRows());if(!d.n)return;
+  const d=dashData(recapActivityRows());if(!d.n)return;
   const h=dashRecapHighlights(d),c=document.createElement('canvas');c.width=1080;c.height=1920;
   const x=c.getContext('2d');if(!x){alert('De Recap-afbeelding kan niet worden gemaakt.');return}
   const css=getComputedStyle(document.documentElement),theme=(k,fallback)=>css.getPropertyValue('--amh-'+k).trim()||fallback;
@@ -260,9 +273,10 @@ function dashRecapPNG(){
   x.save();x.globalAlpha=.12;x.translate(760,90);x.rotate(.43);for(let i=0;i<6;i++)fill(accent,i*70,-100,16,650);x.restore();
   fill(accent,70,72,112,9);text('MARSHALLING LOGBOOK',70,128,30,muted,750);text('Mijn Recap',70,225,78,ink,850);
   text(dashPeriodName(),70,286,38,muted,600);
-  text(dashNumber(d.n),70,510,190,accent,850);text('Dockings geregistreerd',70,582,47,ink,750);
+  text(dashNumber(d.n),70,510,190,accent,850);text('Handmatig gemarshald',70,582,47,ink,750);
   const cmp=recapComparison(d.n);if(cmp)text(`${cmp.display+cmp.unit} · ${cmp.label.toLowerCase()}: ${dashNumber(cmp.old)}`,70,642,34,muted,650);
-  const metrics=[[d.regs.length,'Unieke registraties'],[d.types.length,'Vliegtuigtypes'],[d.air.length,'Maatschappijen'],[dashDuties(d.ps),'Diensten']];
+  text(`${dashNumber(d.modes.manual.length)} volledig · ${dashNumber(d.modes.takeover.length)} overgenomen · ${dashNumber(d.modes.stop.length)} afgestopt`,70,678,27,muted,650);
+  const metrics=[[d.regs.length,'Unieke registraties'],[d.types.length,'Vliegtuigtypes'],[d.air.length,'Maatschappijen'],[dashDuties(d.activities),'Diensten']];
   metrics.forEach(([n,k],i)=>{const left=70+(i%2)*480,top=700+Math.floor(i/2)*164;rect(left,top,460,146);text(dashNumber(n),left+24,top+69,58,accent,800,412);text(k,left+24,top+120,32,ink,650,412)});
   const highlights=[['MEEST GEMARSHALDE TYPE',h.type? h.type[0]+' · '+dashNumber(h.type[1])+'×':'—'],['MEEST GEZIENE MAATSCHAPPIJ',d.air[0]?d.air[0][0]+' · '+dashNumber(d.air[0][1])+'×':'—']];
   if(h.milestone)highlights.push(['MIJLPAAL',dashNumber(h.milestone)+' dockings in mijn logboek']);

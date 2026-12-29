@@ -177,3 +177,19 @@ html.onboarding-active main{padding-bottom:calc(24px + env(safe-area-inset-botto
 
 /* Diversions are a separate, non-exclusive special-docking indicator. */
 .history-diversion-text,.recap-special .diversion{color:#ffd229}
+
+/* v0.9.131: separate manual-marshalling status and activity counts. */
+#parking #marshalModeHint{display:block;margin-top:-3px;margin-bottom:8px;line-height:1.35}
+.marshal-history-mode{display:block;margin:7px 0;color:var(--amh-a8bdce,#a8bdce);font-size:.82rem;line-height:1.35}
+.marshal-history-unknown{color:var(--amh-brand-accent,#ffd229)}
+.history-shift-count{max-width:48%;white-space:normal;text-align:right;line-height:1.3}
+.dash-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.dash-mode-item{min-width:0;padding:9px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;line-height:1.2}
+.dash-mode-item b{font-size:clamp(1.15rem,4vw,1.55rem);color:var(--amh-brand-accent,#ffd229)}
+.dash-mode-item small{font-size:.76rem;overflow-wrap:anywhere;white-space:normal}
+.dash-activity-row,.dash-activity-total{width:100%;display:flex;align-items:center;text-align:left;gap:8px;margin:6px 0;padding:10px 9px;min-width:0;white-space:normal;line-height:1.3}
+.dash-activity-row span:first-child,.dash-activity-total span{flex:1;min-width:0;overflow-wrap:anywhere}
+.dash-activity-row b,.dash-activity-total b{font-variant-numeric:tabular-nums;flex:none}
+.dash-activity-total{padding:7px 0;font-weight:650}
+.dash-unknown{border:1px solid var(--amh-brand-accent,#ffd229);border-radius:8px;padding:8px;margin:10px 0;line-height:1.4}
+.dash-unknown>small{display:block}
