@@ -230,3 +230,6 @@
 @media(prefers-reduced-motion:reduce){.dash-story-progress>i{transition:none}}
 
 .dash-story-track>.dash-story-slide{border-width:1px;border-style:solid}
+
+.dash-special .diversion,.dash-story-specials .diversion{color:#bca5ff}
+.dash-story-specials>div:last-child:nth-child(odd){grid-column:1/-1}
