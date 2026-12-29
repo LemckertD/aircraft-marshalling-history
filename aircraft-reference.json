@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 7,
+  "version": 8,
   "updatedAt": "2026-12-29",
   "types": [
     [
@@ -2821,6 +2821,578 @@
     "YLCSD": {
       "type": "223",
       "airline": "Air Baltic"
+    },
+    "YLCSA": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSB": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSC": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSE": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSF": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSG": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSH": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSI": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSJ": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSK": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSL": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSM": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLCSN": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAP": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAQ": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAR": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAS": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAT": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAU": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAV": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAW": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAX": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAY": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLAAZ": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABC": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABD": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABE": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABF": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABG": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABH": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABI": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABJ": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABK": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABL": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABM": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABN": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABO": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABP": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABQ": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABR": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABS": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABT": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABU": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABV": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABW": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLABX": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTA": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTB": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTC": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTD": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTE": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTF": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "YLBTG": {
+      "type": "223",
+      "airline": "Air Baltic"
+    },
+    "HBJBA": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBB": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBC": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBD": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBE": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBF": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBG": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBH": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJBI": {
+      "type": "221",
+      "airline": "Swiss"
+    },
+    "HBJCA": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCB": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCC": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCD": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCE": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCF": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCG": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCH": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCI": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCJ": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCK": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCL": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCM": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCN": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCO": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCP": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCQ": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCR": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCS": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCT": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "HBJCU": {
+      "type": "223",
+      "airline": "Swiss"
+    },
+    "FHOZA": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZB": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZC": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZD": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZE": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZF": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZG": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZH": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZI": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHOZJ": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNA": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNB": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNC": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPND": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNE": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNF": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNG": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNH": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNI": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNJ": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNK": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNL": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNM": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNN": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNO": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNP": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNQ": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNR": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNS": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNT": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNU": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNV": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNX": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNY": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHPNZ": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUA": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUB": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUC": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUD": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUE": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUF": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUG": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUH": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUI": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUJ": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUK": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUL": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUM": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUN": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUO": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUP": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUQ": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUR": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUS": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUT": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUU": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUV": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUX": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUY": {
+      "type": "223",
+      "airline": "Air France"
+    },
+    "FHZUZ": {
+      "type": "223",
+      "airline": "Air France"
     }
   }
 }
