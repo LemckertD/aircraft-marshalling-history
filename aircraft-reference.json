@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 5,
-  "updatedAt": "2026-12-28",
+  "version": 6,
+  "updatedAt": "2026-12-29",
   "types": [
     [
       "73W",
@@ -1076,6 +1076,384 @@
       "to": "73H"
     },
     "TCJZZ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHYHA": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHB": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHC": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHD": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHE": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHF": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHG": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHH": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHI": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHO": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHP": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHQ": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHR": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHS": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHT": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHU": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHV": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHW": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHX": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHY": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHYHZ": {
+      "from": [
+        "321",
+        "32Q"
+      ],
+      "to": "32Q"
+    },
+    "PHHBJ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHBK": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHBL": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHBM": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHBN": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSA": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSB": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSC": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSF": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSG": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSI": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSJ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSK": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHSM": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXA": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXB": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXC": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXD": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXE": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXF": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXG": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXI": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXJ": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXK": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXL": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXM": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXN": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHXO": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHZG": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHZI": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHZL": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHZN": {
+      "from": [
+        "738",
+        "73H"
+      ],
+      "to": "73H"
+    },
+    "PHHZW": {
       "from": [
         "738",
         "73H"
@@ -2223,6 +2601,222 @@
     "TCNDO": {
       "type": "32Q",
       "airline": "AJet"
+    },
+    "PHYHA": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHB": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHC": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHD": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHE": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHF": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHG": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHH": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHI": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHO": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHP": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHQ": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHR": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHS": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHT": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHU": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHV": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHW": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHX": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHY": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHYHZ": {
+      "type": "32Q",
+      "airline": "Transavia"
+    },
+    "PHHBJ": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHBK": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHBL": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHBM": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHBN": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSA": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSB": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSC": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSF": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSG": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSI": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSJ": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSK": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHSM": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXA": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXB": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXC": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXD": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXE": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXF": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXG": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXI": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXJ": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXK": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXL": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXM": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXN": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHXO": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHZG": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHZI": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHZL": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHZN": {
+      "type": "73H",
+      "airline": "Transavia"
+    },
+    "PHHZW": {
+      "type": "73H",
+      "airline": "Transavia"
     }
   }
 }
