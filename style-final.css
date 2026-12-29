@@ -111,3 +111,19 @@ nav#nav{overflow:visible;grid-template-columns:repeat(7,minmax(0,1fr));align-ite
 .history-day-items.list{display:flex;flex-direction:column;gap:7px}
 #results.history-grouped.cards .history-day-items.cards{display:flex;flex-direction:column;gap:8px}
 @media(max-width:500px){.historical-docking-context{flex-direction:column;align-items:stretch}.historical-docking-context>div:first-child{width:100%}.historical-docking-actions{width:100%}.historical-docking-actions button{white-space:normal;flex:1 1 125px}.history-list-main>strong{font-size:15px}.history-list-item>summary{gap:7px;padding:10px}}
+
+
+/* Compact dienstoverzicht in Dockinghistorie. Reuse existing cards and theme tokens. */
+.history-sort-field{display:block;width:100%;margin-top:9px}
+.history-sort-field select{display:block;width:100%;min-width:0;margin-top:5px}
+#results.history-grouped .history-shift{border-radius:13px}
+#results.history-grouped .history-shift>summary{min-height:64px;gap:8px;align-items:center;padding:11px 12px}
+#results.history-grouped .history-shift-title{display:grid;min-width:0;gap:3px}
+#results.history-grouped .history-shift-title>strong{font-size:15px;line-height:1.25;color:var(--amh-edf4ff,#edf4ff)}
+#results.history-grouped .history-shift-date{font-size:11px;line-height:1.35;color:var(--amh-a8bdce,#a8bdce);overflow-wrap:anywhere}
+#results.history-grouped .history-shift-count{flex-shrink:0;margin-left:auto;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:var(--amh-a8bdce,#a8bdce)}
+#results.history-grouped .history-shift-current{border-color:var(--amh-brand-accent,#ffd229)}
+#results.history-grouped .history-shift-now{color:var(--amh-brand-accent,#ffd229);font-size:11px;font-weight:750;line-height:1.3}
+#results.history-grouped .history-shift-current>.history-day-items{padding-top:2px}
+#results.history-grouped .history-shift-empty{margin:0;padding:13px 10px 15px;font-size:13px}
+@media(max-width:350px){#results.history-grouped .history-shift>summary{padding:10px 8px;gap:6px}#results.history-grouped .history-shift-title>strong{font-size:14px}#results.history-grouped .history-shift-count{font-size:11px}}
