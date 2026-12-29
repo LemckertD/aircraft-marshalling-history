@@ -195,5 +195,5 @@ html.onboarding-active main{padding-bottom:calc(24px + env(safe-area-inset-botto
 .dash-unknown>small{display:block}
 
 /* v0.9.132: VDGS incident is an independent, single-tap choice. */
-#parking .work-vdgs-toggle{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:6px 0;cursor:pointer}
+#parking .work-vdgs-toggle{color:#ff737f;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:6px 0;cursor:pointer}
 #parking .work-vdgs-toggle input[type=checkbox]{width:1.2rem;height:1.2rem;min-width:1.2rem;margin:0;flex:none;accent-color:var(--amh-brand-accent,#ffd229)}
