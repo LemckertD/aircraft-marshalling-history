@@ -12,8 +12,9 @@ function dashPeriodControls(){
   ${recapPeriod==='Alles'?'':`<div class="recap-date-field"><label for="recapDateToggle">Referentiedatum</label><button type="button" id="recapDateToggle" aria-expanded="false" aria-controls="recapDateCalendar">${esc(recapDate.split('-').reverse().join('-'))}<span aria-hidden="true">▾</span></button><div id="recapDateCalendar" hidden></div></div>`}
   ${recapPeriod==='Dienst'?'<label>Dienst<select id="recapduty">'+dutyOptions(recapDuty,false,true).replace('<option value="All" >Alle diensten</option>','')+'</select></label>':''}`;
 }
-function dashData(ps){
-  return {ps,n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(ps,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:ps.filter(vdgsFailure),medical:ps.filter(isMedical),technical:ps.filter(isTechnical),afstop:ps.filter(isAfstopper),diversion:ps.filter(isDiversion)};
+function dashData(activities){
+  const ps=activities.filter(isDocking),aanpikkers=activities.filter(isAanpikker);
+  return {ps,aanpikkers,n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(ps,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:ps.filter(vdgsFailure),medical:ps.filter(isMedical),technical:ps.filter(isTechnical),afstop:ps.filter(isAfstopper),diversion:ps.filter(isDiversion)};
 }
 function dashMatch(rows,label){const id=String(++dashboardMatchId);dashboardMatches.set(id,{rows,label});return id;}
 function dashRank(ps,entries,fn,{limit=3,photo=false}={}){
@@ -198,6 +199,7 @@ function dashStats(d){
   ${dashSection('Persoonlijke records',dashRecords(d))}
   ${dashSection('Vliegtuigstatistieken',dashFleet(d))}
   ${dashSection('Dockingsredenen · '+d.n,dashReasons(d))}
+  ${d.aanpikkers.length?dashSection('Aanpikkers · '+d.aanpikkers.length,`<p class="muted">Deze registraties tellen niet mee als docking.</p><button class="wide" data-dash-match="${dashMatch(d.aanpikkers,'Aanpikkers')}">Bekijk aanpikkers ›</button>`):''}
   ${dashSection('Bijzondere dockings',dashSpecials(d))}
   ${vdgsStats(d.ps)}
   ${dashSection('Kalender',dashCalendar(d))}
@@ -205,7 +207,7 @@ function dashStats(d){
 }
 function dashboardView(){
   dashboardMatches=new Map();dashboardMatchId=0;
-  const d=dashData(recapRows());
+  const d=dashData(recapActivityRows());
   const tabs=`<section class="dash-tabs"><div role="group" aria-label="Dashboard of recap"><button data-dash-tab="stats" aria-pressed="${dashboardTab==='stats'}">${navIcon('Dashboard')} Dashboard</button><button data-dash-tab="recap" aria-pressed="${dashboardTab==='recap'}">${navIcon('Collection')} Recap</button></div></section>`;
   let content;
   if(dashboardTab==='stats')content=dashStats(d);
@@ -214,7 +216,7 @@ function dashboardView(){
 }
 function dashOpenMatch(id){
   const m=dashboardMatches.get(id),dialog=document.getElementById('dashMatchDialog');if(!m||!dialog)return;
-  dialog.innerHTML=`<div class="dash-dialog-head"><div><small>${dashNumber(m.rows.length)} dockings</small><h2>${esc(m.label)}</h2></div><button type="button" data-dash-close aria-label="Sluiten">×</button></div><div class="dash-dialog-list">${m.rows.map(p=>`<div class="dash-dialog-row"><div><b>${esc(p.registration||'—')}</b><small>${esc([p.airline,dashType(p)].filter(Boolean).join(' · '))}</small><small>${esc(historyDateLabel(p.date))} ${esc(p.time||'')} · ${esc(reasonLabel(reasonOf(p)))}</small></div><div class="dash-dialog-gate"><strong>${esc(dashGate(p)||'—')}</strong>${p.registration?'<button data-history-filter-reg="'+esc(p.registration)+'" aria-label="Bekijk alle dockings van '+esc(p.registration)+'">Historie ›</button>':''}</div></div>`).join('')||'<p class="muted">Geen dockings in deze periode.</p>'}</div>`;
+  dialog.innerHTML=`<div class="dash-dialog-head"><div><small>${esc(activityCountLabel(m.rows))}</small><h2>${esc(m.label)}</h2></div><button type="button" data-dash-close aria-label="Sluiten">×</button></div><div class="dash-dialog-list">${m.rows.map(p=>`<div class="dash-dialog-row"><div><b>${esc(p.registration||'—')}</b><small>${esc([p.airline,dashType(p)].filter(Boolean).join(' · '))}</small><small>${esc(historyDateLabel(p.date))} ${esc(p.time||'')} · ${esc(reasonLabel(reasonOf(p)))}</small></div><div class="dash-dialog-gate"><strong>${esc(dashGate(p)||'—')}</strong>${p.registration?'<button data-history-filter-reg="'+esc(p.registration)+'" aria-label="Bekijk alle dockings van '+esc(p.registration)+'">Historie ›</button>':''}</div></div>`).join('')||'<p class="muted">Geen dockings in deze periode.</p>'}</div>`;
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
 function dashRenderKeep(selector){
