@@ -149,3 +149,23 @@ html.onboarding-active main{padding-bottom:calc(24px + env(safe-area-inset-botto
 .onboarding-start span{position:absolute;right:18px;font-size:24px}
 #onboardingForm .onboarding-footer{margin:0;text-align:center}
 @media(min-width:700px){.onboarding-card{margin-top:24px}}
+
+/* VDGS message categories are independent from the original docking description. */
+.vdgs-field #vdgsIssueCategory:empty{display:none}
+.vdgs-issue-ranking{display:grid;gap:8px;margin:10px 0}
+.vdgs-issue-group{border:1px solid var(--amh-304658,#304658);border-radius:10px;background:var(--amh-122536,#122536);overflow:hidden}
+.vdgs-issue-group>summary,.vdgs-issue-missing{padding:10px 12px}
+.vdgs-issue-group>summary{list-style:none;cursor:pointer}
+.vdgs-issue-group>summary::-webkit-details-marker{display:none}
+.vdgs-issue-row{display:flex;gap:8px;align-items:center;font-size:14px;min-width:0}
+.vdgs-issue-row>span{flex:1;overflow-wrap:anywhere}
+.vdgs-issue-count{font-variant-numeric:tabular-nums;color:var(--amh-brand-accent,#ffd229)}
+.vdgs-issue-group>summary .vdgs-issue-row:after{content:'›';font-size:20px;line-height:1;color:var(--amh-brand-accent,#ffd229);margin-left:3px}
+.vdgs-issue-group[open]>summary .vdgs-issue-row:after{transform:rotate(90deg)}
+.vdgs-issue-group .track{display:block;height:5px;margin-top:8px}
+.vdgs-issue-variants{padding:2px 12px 10px;border-top:1px solid var(--amh-304658,#304658)}
+.vdgs-issue-variant{display:flex;justify-content:space-between;align-items:start;gap:10px;font-size:13px;padding:8px 0}
+.vdgs-issue-variant+ .vdgs-issue-variant{border-top:1px solid var(--amh-304658,#304658)}
+.vdgs-issue-variant span{overflow-wrap:anywhere;min-width:0;color:var(--amh-a8bdce,#a8bdce)}
+.vdgs-issue-variant b{flex-shrink:0;font-variant-numeric:tabular-nums}
+.vdgs-issue-missing{opacity:.85}
