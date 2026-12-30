@@ -15,7 +15,9 @@ function dashPeriodControls(){
 }
 function dashData(activities){
   const modes={manual:[],takeover:[],stop:[],none:[],unknown:[]};
-  for(const p of activities)modes[marshallingMode(p)].push(p);
+  // A manual docking explicitly tagged as an afstopper belongs in the Afgestopt bucket.
+  // Retain the saved manual status; only the dashboard grouping changes.
+  for(const p of activities){const mode=marshallingMode(p);modes[mode==='manual'&&isAfstopper(p)?'stop':mode].push(p);}
   const ps=activities.filter(isDocking),aanpikkers=activities.filter(isAanpikker),followMe=activities.filter(isFollowMe),monitor=activities.filter(p=>reasonOf(p)==='VDGS Monitoring'),nonManualFaults=modes.none.filter(vdgsFailure),other=modes.none.filter(p=>!isFollowMe(p)&&!isAanpikker(p)&&reasonOf(p)!=='VDGS Monitoring'&&!vdgsFailure(p));
   return {activities,modes,ps,aanpikkers,followMe,monitor,nonManualFaults,other,unknownActivity:activities.filter(p=>reasonOf(p)==='Not specified'),n:ps.length,regs:tallyRec(ps,dashReg),types:tallyRec(ps,dashType),air:tallyRec(ps,p=>canonicalAirline(p.airline)),gates:tallyRec(ps,dashGate),piers:tallyRec(ps,p=>pierOf(p)),reasons:tallyRec(activities,p=>reasonLabel(reasonOf(p))),countries:tallyRec(ps,p=>flagCountry(p.registration)),cats:tallyRec(ps,p=>recognize(recordType(p))?.[4]||'Onbekend'),fail:activities.filter(vdgsFailure),medical:activities.filter(isMedical),technical:activities.filter(isTechnical),afstop:ps.filter(p=>marshallingMode(p)==='stop'||isAfstopper(p)),diversion:activities.filter(isDiversion)};
 }
