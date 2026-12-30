@@ -2,7 +2,8 @@
 const vdgsSync = (() => {
   const url='https://raw.githubusercontent.com/LemckertD/aircraft-marshalling-history/main/vdgs-systems.json';
   const editUrl='https://github.com/LemckertD/aircraft-marshalling-history/edit/main/vdgs-systems.json';
-  const key='amh-vdgs-central-v1';
+  // New reference-cache key avoids comparing older cached v7 snapshots that omitted buffer metadata.
+  const key='amh-vdgs-central-v2';
   const codes=new Set(['t23','t24','hw','agnis','none','unknown']);
   const parkingCodes=new Set(['selfparking','marshaller']);
   let current=null, pending=null, checkedAt=0, message='Nog niet gecontroleerd';
@@ -16,7 +17,10 @@ const vdgsSync = (() => {
     if(x.parkingModes!==undefined&&(!x.parkingModes||typeof x.parkingModes!=='object'||Array.isArray(x.parkingModes)))throw Error('Ongeldige parkeerwijzen');
     const modes=Object.entries(x.parkingModes||{});
     if(modes.length>entries.length||modes.some(([g,v])=>!Object.hasOwn(x.systems,g)||x.systems[g]!=='none'||!parkingCodes.has(v)))throw Error('Ongeldige parkeerwijzen');
-    return {schemaVersion:1,version:x.version,updatedAt:x.updatedAt,systems:Object.fromEntries(entries.sort(([a],[b])=>a.localeCompare(b))),parkingModes:Object.fromEntries(modes.sort(([a],[b])=>a.localeCompare(b)))};
+    // Optional additive metadata: older assessor versions still read systems: 'none'.
+    const buffers=x.bufferPositions===undefined?[]:x.bufferPositions;
+    if(!Array.isArray(buffers)||buffers.length>entries.length||new Set(buffers).size!==buffers.length||buffers.some(g=>typeof g!=='string'||!Object.hasOwn(x.systems,g)||x.systems[g]!=='none'||Object.hasOwn(x.parkingModes||{},g)))throw Error('Ongeldige bufferposities');
+    return {schemaVersion:1,version:x.version,updatedAt:x.updatedAt,systems:Object.fromEntries(entries.sort(([a],[b])=>a.localeCompare(b))),parkingModes:Object.fromEntries(modes.sort(([a],[b])=>a.localeCompare(b))),bufferPositions:buffers.slice().sort((a,b)=>a.localeCompare(b))};
   }
   try{const cached=localStorage.getItem(key);if(cached){current=validate(JSON.parse(cached));message='Laatst opgeslagen database';}}catch{}
   const notify=()=>document.dispatchEvent(new Event('vdgs-sync'));
