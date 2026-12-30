@@ -265,7 +265,6 @@ function dashStats(d){
   ${dashSection('Handmatig gemarshald per datum',dashTrend(d))}
   ${dashSection('Top 3 ranglijsten',`<div class="dash-rankhead"><h3>Vliegtuigtypes</h3><button data-dash-photos aria-pressed="${dashboardPhotos}">${dashboardPhotos?'Foto’s verbergen':'Foto’s laden'}</button></div>${dashRank(d.ps,d.types,dashType,{photo:true})}<h3>Registraties</h3>${dashRank(d.ps,d.regs,dashReg,{photo:true})}<h3>Maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline))}<h3>VOP’s</h3>${dashRank(d.ps,d.gates,dashGate)}`)}
   ${dashSection('Uitgebreide ranglijsten',`<h3>Top 5 vliegtuigtypes</h3>${dashRank(d.ps,d.types,dashType,{limit:5})}<h3>Top 10 registraties</h3>${dashRank(d.ps,d.regs,dashReg,{limit:10})}<h3>Top 5 maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline),{limit:5})}<h3>Top 5 VOP’s</h3>${dashRank(d.ps,d.gates,dashGate,{limit:5})}`)}
-  ${dashSection('Schiphol heatmap',dashMap(d))}
   ${dashSection('Persoonlijke records',dashRecords(d))}
   ${dashSection('Vliegtuigstatistieken',dashFleet(d))}
   ${dashSection('Werkzaamheden · '+d.activities.length,dashReasons(d))}
