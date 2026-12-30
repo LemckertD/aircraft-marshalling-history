@@ -1,5 +1,6 @@
 /* Personal, offline-first dashboard. No changes to the logbook data model. */
 let dashboardTab = 'stats', dashboardArea = 'Alles', dashboardZoom = 1;
+let dashboardMapCenter=null, dashboardMapBounds=null;
 let dashboardPhotos = false, dashboardMatches = new Map(), dashboardMatchId = 0;
 const dashNumber = n => Number(n).toLocaleString('nl-NL');
 const dashType = p => displayType(recordType(p));
@@ -82,13 +83,66 @@ function dashMap(d){
   let w=Math.max(200,Math.max(...xs,0)-Math.min(...xs,0)+2*pad),h=Math.max(200,Math.max(...ys,0)-Math.min(...ys,0)+2*pad),cx=0,cy=0;
   if(coords.length){cx=(Math.max(...xs)+Math.min(...xs))/2;cy=(Math.max(...ys)+Math.min(...ys))/2;w=Math.max(200,Math.max(...xs)-Math.min(...xs)+2*pad);h=Math.max(200,Math.max(...ys)-Math.min(...ys)+2*pad);}
   // Keep the map view readable even when a single pier is long and narrow.
-  w=Math.max(w,h*1.1);h=Math.max(h,w*.72);w/=dashboardZoom;h/=dashboardZoom;
+  w=Math.max(w,h*1.1);h=Math.max(h,w*.72);
+  dashboardMapBounds={cx,cy,w,h};
+  const box=dashMapBox();
   const r=Math.max(5,w/135),max=Math.max(1,...d.gates.map(x=>x[1]));
   const color=n=>n===0?'#687788':n/max<=.25?'#5ea7eb':n/max<=.5?'#69cba2':n/max<=.75?'#f2ce67':'#ff885d';
   const known=d.gates.filter(([g])=>Object.hasOwn(osmPoints,g)).reduce((sum,x)=>sum+x[1],0);
   const runs=runwayData.map(([, ,x1,y1,x2,y2,width])=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4a5967" stroke-width="${width}"/>`).join('');
-  return `<p class="muted">Dockings per VOP in de gekozen periode. ${dashNumber(known)} van ${dashNumber(d.n)} dockings hebben een bekende kaartpositie.</p><div class="dash-mapcontrols"><label>Platform<select id="dashArea">${areas.map(a=>`<option value="${esc(a)}" ${dashboardArea===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label><div><button data-dash-zoom="out" aria-label="Uitzoomen" ${dashboardZoom<=1?'disabled':''}>−</button><button data-dash-zoom="in" aria-label="Inzoomen" ${dashboardZoom>=4?'disabled':''}>+</button></div></div><svg class="dash-map" viewBox="${cx-w/2} ${cy-h/2} ${w} ${h}" role="group" aria-label="Kaart met bekende VOP-posities van Schiphol">${runs}${coords.map(([g,x,y])=>{const n=counts.get(g)||0,id=dashMatch(byGate.get(g)||[],g);return `<g role="button" tabindex="0" data-dash-match="${id}" aria-label="${esc(g)}, ${n} dockings"><title>${esc(g)} · ${n} dockings</title>${n?`<circle cx="${x}" cy="${y}" r="${r*2.7}" fill="${color(n)}" opacity=".17"/>`:''}<circle cx="${x}" cy="${y}" r="${n?r*1.15:r*.62}" fill="${color(n)}" stroke="#0a1528" stroke-width="${r*.2}"/>${dashboardArea!=='Alles'?`<text x="${x+r*1.3}" y="${y-r}" font-size="${r*1.9}" fill="#f3f6fa" stroke="#0a1528" stroke-width="${r*.25}" paint-order="stroke">${esc(g)}</text>`:''}</g>`;}).join('')}</svg><div class="dash-maplegend">${[['#687788','0'],['#5ea7eb','Laag'],['#69cba2','Middel'],['#f2ce67','Hoog'],['#ff885d','Meeste']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div><small>Kleuren zijn relatief ten opzichte van de drukste VOP in deze periode. Kaartposities uit de bestaande logboekkaart; niet voor operationeel gebruik. OSM-bijdragers / LVNL, zie de kaartpagina.</small><h3>Top 5 VOP’s</h3>${dashRank(d.ps,d.gates,dashGate,{limit:5})}<button class="wide" data-dash-fullmap>Volledige kaart · alle datums ›</button>`;
+  return `<p class="muted">Dockings per VOP in de gekozen periode. ${dashNumber(known)} van ${dashNumber(d.n)} dockings hebben een bekende kaartpositie.</p><div class="dash-mapcontrols"><label>Platform<select id="dashArea">${areas.map(a=>`<option value="${esc(a)}" ${dashboardArea===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label><div><button data-dash-zoom="out" aria-label="Uitzoomen" ${dashboardZoom<=1?'disabled':''}>−</button><button data-dash-zoom="in" aria-label="Inzoomen" ${dashboardZoom>=4?'disabled':''}>+</button><button data-dash-zoom="reset" aria-label="Kaart centreren" title="Kaart centreren">↺</button></div></div><svg class="dash-map" viewBox="${box.join(' ')}" role="group" aria-label="Kaart met bekende VOP-posities van Schiphol">${runs}${coords.map(([g,x,y])=>{const n=counts.get(g)||0,id=dashMatch(byGate.get(g)||[],g);return `<g role="button" tabindex="0" data-dash-match="${id}" aria-label="${esc(g)}, ${n} dockings"><title>${esc(g)} · ${n} dockings</title>${n?`<circle cx="${x}" cy="${y}" r="${r*2.7}" fill="${color(n)}" opacity=".17"/>`:''}<circle cx="${x}" cy="${y}" r="${n?r*1.15:r*.62}" fill="${color(n)}" stroke="#0a1528" stroke-width="${r*.2}"/>${dashboardArea!=='Alles'?`<text x="${x+r*1.3}" y="${y-r}" font-size="${r*1.9}" fill="#f3f6fa" stroke="#0a1528" stroke-width="${r*.25}" paint-order="stroke">${esc(g)}</text>`:''}</g>`;}).join('')}</svg><div class="dash-maplegend">${[['#687788','0'],['#5ea7eb','Laag'],['#69cba2','Middel'],['#f2ce67','Hoog'],['#ff885d','Meeste']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div><small>Kleuren zijn relatief ten opzichte van de drukste VOP in deze periode. Kaartposities uit de bestaande logboekkaart; niet voor operationeel gebruik. OSM-bijdragers / LVNL, zie de kaartpagina.</small><h3>Top 5 VOP’s</h3>${dashRank(d.ps,d.gates,dashGate,{limit:5})}<button class="wide" data-dash-fullmap>Volledige kaart · alle datums ›</button>`;
 }
+// Keep the viewport between renders and update it directly while dragging/pinching.
+function dashMapBox(){
+ const {cx,cy,w,h}=dashboardMapBounds, c=dashboardMapCenter||[cx,cy];
+ return [c[0]-w/dashboardZoom/2,c[1]-h/dashboardZoom/2,w/dashboardZoom,h/dashboardZoom];
+}
+function dashMapPaint(m){
+ if(!m||!dashboardMapBounds)return;
+ m.setAttribute('viewBox',dashMapBox().join(' '));
+ document.querySelectorAll('[data-dash-zoom]').forEach(b=>{if(b.dataset.dashZoom!=='reset')b.disabled=b.dataset.dashZoom==='out'?dashboardZoom<=1:dashboardZoom>=4});
+}
+let dashGesture=null,dashSuppressTap=false;
+function dashGestureSnapshot(g){
+ const pts=[...g.points.values()], n=pts.length;
+ return {x:pts.reduce((a,p)=>a+p.x,0)/n,y:pts.reduce((a,p)=>a+p.y,0)/n,d:n>1?Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y):0,box:dashMapBox(),zoom:dashboardZoom};
+}
+document.addEventListener('pointerdown',e=>{
+ const m=e.target.closest('.dash-map');
+ if(!m||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(!dashGesture||dashGesture.m!==m){dashGesture={m,points:new Map()};dashSuppressTap=false;}
+ const g=dashGesture;
+ g.points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ g.start=dashGestureSnapshot(g);
+ if(g.points.size>1)dashSuppressTap=true;
+});
+document.addEventListener('pointermove',e=>{
+ const g=dashGesture;
+ if(!g||!g.m.isConnected||!g.points.has(e.pointerId))return;
+ g.points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const s=g.start,now=dashGestureSnapshot(g),rect=g.m.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ if(Math.hypot(now.x-s.x,now.y-s.y)>5||g.points.size>1)dashSuppressTap=true;
+ if(!dashSuppressTap)return;
+ const [x,y,w,h]=s.box,k=Math.max(w/rect.width,h/rect.height);
+ dashboardZoom=Math.max(1,Math.min(4,s.zoom*(s.d&&now.d?now.d/s.d:1)));
+ const f=s.zoom/dashboardZoom, ox=rect.left+rect.width/2,oy=rect.top+rect.height/2;
+ const ax=x+w/2+(s.x-ox)*k,ay=y+h/2+(s.y-oy)*k;
+ const b=dashboardMapBounds, clamp=(q,c,size)=>Math.max(c-size/2,Math.min(c+size/2,q));
+ dashboardMapCenter=[clamp(ax-(now.x-ox)*k*f,b.cx,b.w),clamp(ay-(now.y-oy)*k*f,b.cy,b.h)];
+ dashMapPaint(g.m);
+});
+function dashGestureEnd(e){
+ const g=dashGesture;if(!g||!g.points.has(e.pointerId))return;
+ g.points.delete(e.pointerId);
+ if(g.points.size)g.start=dashGestureSnapshot(g);else dashGesture=null;
+}
+document.addEventListener('pointerup',dashGestureEnd);
+document.addEventListener('pointercancel',dashGestureEnd);
+document.addEventListener('click',e=>{
+ if(dashSuppressTap&&e.detail!==0&&e.target.closest('.dash-map')){e.preventDefault();e.stopImmediatePropagation();dashSuppressTap=false;}
+},true);
+
 function dashSpecials(d){
   return '<div class="dash-specials">'+[['Medical Emergency',d.medical,'medical'],['Vliegtuig Technisch',d.technical,'technical'],['VDGS-storing',d.fail,'warning'],['Afstoppers',d.afstop,'afstopper'],['Uitwijkers',d.diversion,'diversion']].map(([label,rows,icon])=>`<button data-dash-match="${dashMatch(rows,label)}" class="dash-special"><span class="recap-special-icon ${icon}">${recapIcon(icon)}</span><span>${label}</span><b class="${icon}">${dashNumber(rows.length)}</b><span aria-hidden="true">›</span></button>`).join('')+'</div>';
 }
@@ -208,8 +262,8 @@ function dashStats(d){
   const comparison=cmp?`<div class="dash-hero-comparison"><strong class="${cmp.delta>0?'recap-up':cmp.delta<0?'recap-down':''}">${esc(cmp.display+cmp.unit)}</strong><small>${esc(cmp.label)}: ${dashNumber(cmp.old)}</small></div>`:'';
   return `<section class="dash-hero"><h2>Marshalling Dashboard</h2>${dashPeriodControls()}<div class="dash-hero-banner"><span>${esc(dashPeriodName())}</span><div class="dash-hero-total"><div><div class="dash-big">${dashNumber(d.n)}</div><strong>Handmatig gemarshald</strong></div><div class="dash-hero-icon" aria-hidden="true">${paddles()}</div></div>${comparison}</div>${dashModeBreakdown(d)}<div class="dash-metrics">${metrics.map(([n,k])=>`<div><b>${dashNumber(n)}</b><small>${esc(k)}</small></div>`).join('')}</div></section>
   ${dashSection('Overige werkzaamheden',dashActivities(d))}
-  ${dashSection('Handmatig gemarshald per datum',dashTrend(d),recapPeriod!=='Dienst')}
-  ${dashSection('Top 3 ranglijsten',`<div class="dash-rankhead"><h3>Vliegtuigtypes</h3><button data-dash-photos aria-pressed="${dashboardPhotos}">${dashboardPhotos?'Foto’s verbergen':'Foto’s laden'}</button></div>${dashRank(d.ps,d.types,dashType,{photo:true})}<h3>Registraties</h3>${dashRank(d.ps,d.regs,dashReg,{photo:true})}<h3>Maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline))}<h3>VOP’s</h3>${dashRank(d.ps,d.gates,dashGate)}`,true)}
+  ${dashSection('Handmatig gemarshald per datum',dashTrend(d))}
+  ${dashSection('Top 3 ranglijsten',`<div class="dash-rankhead"><h3>Vliegtuigtypes</h3><button data-dash-photos aria-pressed="${dashboardPhotos}">${dashboardPhotos?'Foto’s verbergen':'Foto’s laden'}</button></div>${dashRank(d.ps,d.types,dashType,{photo:true})}<h3>Registraties</h3>${dashRank(d.ps,d.regs,dashReg,{photo:true})}<h3>Maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline))}<h3>VOP’s</h3>${dashRank(d.ps,d.gates,dashGate)}`)}
   ${dashSection('Uitgebreide ranglijsten',`<h3>Top 5 vliegtuigtypes</h3>${dashRank(d.ps,d.types,dashType,{limit:5})}<h3>Top 10 registraties</h3>${dashRank(d.ps,d.regs,dashReg,{limit:10})}<h3>Top 5 maatschappijen</h3>${dashRank(d.ps,d.air,p=>canonicalAirline(p.airline),{limit:5})}<h3>Top 5 VOP’s</h3>${dashRank(d.ps,d.gates,dashGate,{limit:5})}`)}
   ${dashSection('Schiphol heatmap',dashMap(d))}
   ${dashSection('Persoonlijke records',dashRecords(d))}
@@ -248,11 +302,11 @@ document.addEventListener('click',e=>{
   else if(d.dashMatch)dashOpenMatch(d.dashMatch);
   else if('dashClose' in d){const dlg=document.getElementById('dashMatchDialog');if(dlg.close)dlg.close();else dlg.removeAttribute('open');}
   else if('dashPhotos' in d){dashboardPhotos=!dashboardPhotos;dashRenderKeep('[data-dash-photos]');}
-  else if(d.dashZoom){dashboardZoom=Math.max(1,Math.min(4,dashboardZoom*(d.dashZoom==='in'?1.5:1/1.5)));dashRenderKeep();}
+  else if(d.dashZoom){if(d.dashZoom==='reset'){dashboardMapCenter=null;dashboardZoom=1}else dashboardZoom=Math.max(1,Math.min(4,dashboardZoom*(d.dashZoom==='in'?1.5:1/1.5)));dashMapPaint(document.querySelector('.dash-map'));}
   else if('dashFullmap' in d){mode='Heatmap';reasonFilter='All';osmGroup='Alles';osmBox=null;selected='';archiveMapMode='Actueel';go('Map');window.scrollTo(0,0);}
   else if('dashStory' in d||'dashStoryIndex' in d){const track=document.getElementById('dashStory');if(!track)return;dashStoryGo(track,'dashStoryIndex' in d?Number(d.dashStoryIndex):dashStoryIndex(track)+Number(d.dashStory));}
 });
-document.addEventListener('change',e=>{if(e.target.id==='dashArea'){dashboardArea=e.target.value;dashboardZoom=1;dashRenderKeep('#dashArea');}});
+document.addEventListener('change',e=>{if(e.target.id==='dashArea'){dashboardArea=e.target.value;dashboardZoom=1;dashboardMapCenter=null;dashRenderKeep('#dashArea');}});
 document.addEventListener('keydown',e=>{const t=e.target.closest('g[data-dash-match]');if(t&&['Enter',' '].includes(e.key)){e.preventDefault();dashOpenMatch(t.dataset.dashMatch);}if(e.target.id==='dashStory'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const track=e.target;dashStoryGo(track,e.key==='Home'?0:e.key==='End'?track.children.length-1:dashStoryIndex(track)+(e.key==='ArrowRight'?1:-1));}});
 document.addEventListener('scroll',e=>{if(e.target.id==='dashStory')dashUpdateStory(e.target)},true);
 
