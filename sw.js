@@ -1,5 +1,5 @@
-const C='amh-v09152-collection';
-const assets=['./index.html','./manifest.webmanifest','./docking-icon.svg','./vest-exact-symbol-192.png','./vest-exact-symbol-512.png','./app-icon-192.png?v=147','./app-icon-512.png?v=147','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./adsbdb.js','./vdgs-sync.js','./aircraft-reference.js','./dashboard.css','./dashboard.js','./app.js','./update-ui.js'];
+const C='amh-v09153-gps';
+const assets=['./index.html','./manifest.webmanifest','./docking-icon.svg','./vest-exact-symbol-192.png','./vest-exact-symbol-512.png','./app-icon-192.png?v=147','./app-icon-512.png?v=147','./style.css','./style-extra.css','./style-final.css','./vrs-data.js','./mictronics-data.js','./adsbdb.js','./vdgs-sync.js','./aircraft-reference.js','./dashboard.css','./dashboard.js','./gps-vop.css','./gps-vop.js','./app.js','./update-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(assets.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('amh-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
