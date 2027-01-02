@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admin creates an empty members/{uid} document for each approved colleague.
+    // No browser, including its owner, may edit or list membership.
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && exists(/databases/$(database)/documents/members/$(uid));
+    }
+    function text(v) { return v is string && v.size() <= 16384; }
+    function valid(d) {
+      return d.keys().hasAll(['kind','data','deleted','rev'])
+        && d.keys().hasOnly(['kind','data','deleted','rev'])
+        && d.data is map && d.data.id is string && d.data.id.size() > 0
+        && d.data.id.size() <= 600 && d.deleted is bool
+        && d.rev is int && d.rev > 0 && (
+        (d.kind == 'parkings' && d.data.keys().hasOnly(["id","registration","date","time","gate","airline","type","typeCode","typeRaw","reason","notes","event","duty","shiftId","marshalMode","vdgsMoment","activity","followMeReason","vdgsIncident","vdgsSystem","vdgsIssue","vdgsIssueChoice","vdgsIssueNote","vdgsManual","vdgsSource","flight","origin","destination","callsign","flightSource","task","medical","technical","afstopper","diversion","originalReason","createdAt"])
+          && (text(d.data.get('id', '')))
+          && (text(d.data.get('registration', '')))
+          && (text(d.data.get('date', '')))
+          && (text(d.data.get('time', '')))
+          && (text(d.data.get('gate', '')))
+          && (text(d.data.get('airline', '')))
+          && (text(d.data.get('type', '')))
+          && (text(d.data.get('typeCode', '')))
+          && (text(d.data.get('typeRaw', '')))
+          && (text(d.data.get('reason', '')))
+          && (text(d.data.get('notes', '')))
+          && (text(d.data.get('event', '')))
+          && (text(d.data.get('duty', '')))
+          && (text(d.data.get('shiftId', '')))
+          && (text(d.data.get('marshalMode', '')))
+          && (text(d.data.get('vdgsMoment', '')))
+          && (text(d.data.get('activity', '')))
+          && (text(d.data.get('followMeReason', '')))
+          && (text(d.data.get('vdgsIncident', '')) || d.data.get('vdgsIncident', false) is bool)
+          && (text(d.data.get('vdgsSystem', '')))
+          && (text(d.data.get('vdgsIssue', '')))
+          && (text(d.data.get('vdgsIssueChoice', '')))
+          && (text(d.data.get('vdgsIssueNote', '')))
+          && (text(d.data.get('vdgsManual', '')) || d.data.get('vdgsManual', false) is bool)
+          && (text(d.data.get('vdgsSource', '')))
+          && (text(d.data.get('flight', '')))
+          && (text(d.data.get('origin', '')))
+          && (text(d.data.get('destination', '')))
+          && (text(d.data.get('callsign', '')))
+          && (text(d.data.get('flightSource', '')))
+          && (text(d.data.get('task', '')))
+          && (text(d.data.get('medical', '')) || d.data.get('medical', false) is bool)
+          && (text(d.data.get('technical', '')) || d.data.get('technical', false) is bool)
+          && (text(d.data.get('afstopper', '')) || d.data.get('afstopper', false) is bool)
+          && (text(d.data.get('diversion', '')) || d.data.get('diversion', false) is bool)
+          && (text(d.data.get('originalReason', '')))
+          && (text(d.data.get('createdAt', '')))
+          && d.data.registration is string && d.data.date is string && d.data.time is string) ||
+        (d.kind == 'archive' && d.data.keys().hasOnly(["id","registration","date","time","gate","airline","type","special","specialReason","notes","createdAt"])
+          && (text(d.data.get('id', '')))
+          && (text(d.data.get('registration', '')))
+          && (text(d.data.get('date', '')))
+          && (text(d.data.get('time', '')))
+          && (text(d.data.get('gate', '')))
+          && (text(d.data.get('airline', '')))
+          && (text(d.data.get('type', '')))
+          && (text(d.data.get('special', '')) || d.data.get('special', false) is bool)
+          && (text(d.data.get('specialReason', '')))
+          && (text(d.data.get('notes', '')))
+          && (text(d.data.get('createdAt', '')))
+          && d.data.registration is string && d.data.date is string ) ||
+        (d.kind == 'shifts' && d.data.keys().hasOnly(["id","date","time","duty","start","end","type","notes","createdAt"])
+          && (text(d.data.get('id', '')))
+          && (text(d.data.get('date', '')))
+          && (text(d.data.get('time', '')))
+          && (text(d.data.get('duty', '')))
+          && (text(d.data.get('start', '')))
+          && (text(d.data.get('end', '')))
+          && (text(d.data.get('type', '')))
+          && (text(d.data.get('notes', '')))
+          && (text(d.data.get('createdAt', '')))
+          )
+        );
+    }
+    match /users/{uid}/records/{recordId} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && valid(request.resource.data)
+        && request.resource.data.rev == 1 && request.resource.data.deleted == false;
+      allow update: if owner(uid) && valid(request.resource.data)
+        && request.resource.data.rev == resource.data.rev + 1
+        && request.resource.data.kind == resource.data.kind
+        && request.resource.data.data.id == resource.data.data.id
+        && (!request.resource.data.deleted || request.resource.data.data == resource.data.data);
+      allow delete: if false;
+    }
+    match /{all=**} { allow read, write: if false; }
+  }
+}
